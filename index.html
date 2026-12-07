@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photosystem II, Photosystem I &amp; ATP Synthase — Interactive Freshman Biology Guide</title>
+  <meta name="description" content="Interactive Freshman Biology guide to Photosystem II, Photosystem I, and ATP Synthase — with a live thylakoid simulator, 3D annotated illustrations, interactive biology graphs, and a 5-question quiz." />
+  <meta property="og:title" content="How Plants Turn Sunlight into Cell Batteries — Interactive Bio Guide" />
+  <meta property="og:description" content="Explore Photosystem II, Photosystem I, and ATP Synthase with a live animated simulator, interactive graphs, 3D illustrations, and a quick quiz." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://t43unseen.github.io/photosynthesis-guide/" />
+  <meta property="og:image" content="https://t43unseen.github.io/photosynthesis-guide/images/thylakoid_membrane.jpg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230f766e%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22>🌿</text></svg>" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script>
+    // Apply saved or system theme immediately before paint
+    (function () {
+      const saved = localStorage.getItem('bio-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const mode = saved || (prefersDark ? 'dark' : 'light');
+      document.documentElement.classList.add(mode);
+    })();
+  </script>
+  <style>
+    :root, html.light {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --sidebar: #f8fafc;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #0f766e;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: #0ea5e9;
+      --link: #0284c7;
+      --success: #15803d;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #d97706;
+      --chart-2: #16a34a;
+      --chart-3: #0284c7;
+      --chart-4: #7c3aed;
+      --chart-5: #db2777;
+      --chart-6: #0d9488;
+      color-scheme: light;
+    }
+    html.dark {
+      --background: #0b1120;
+      --content: #111c30;
+      --card: #152238;
+      --sidebar: #0f172a;
+      --border: #2b3c57;
+      --card-border: #23334c;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #14b8a6;
+      --primary-foreground: #042f2e;
+      --secondary: #1e293b;
+      --secondary-foreground: #f8fafc;
+      --accent: #38bdf8;
+      --link: #38bdf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --chart-1: #fbbf24;
+      --chart-2: #34d399;
+      --chart-3: #38bdf8;
+      --chart-4: #a78bfa;
+      --chart-5: #f472b6;
+      --chart-6: #2dd4bf;
+      color-scheme: dark;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    .tab-pill {
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .hotspot-pin {
+      transform: translate(-50%, -50%);
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+    .hotspot-pin:hover,
+    .hotspot-pin.active {
+      transform: translate(-50%, -50%) scale(1.16);
+      z-index: 20;
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
+    }
+    .hotspot-pin.active {
+      animation: pulseRing 1.8s infinite;
+    }
+    .card-hover {
+      transition: border-color 160ms ease, transform 160ms ease;
+    }
+    .card-hover:hover {
+      border-color: var(--primary);
+    }
+    /* Custom scrollbar for horizontal strips */
+    .thin-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-sm shrink-0">
+          Bio
+        </span>
+        <div class="min-w-0">
+          <div class="text-sm font-semibold truncate">Leaf Solar Power Plant</div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate">Freshman Biology &middot; Light-Dependent Reactions</div>
+        </div>
+      </div>
+      <nav aria-label="Page sections" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap thin-scroll pb-0.5">
+        <a href="#where" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]">1. Where It Happens</a>
+        <a href="#simulator" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]">2. Live Simulator</a>
+        <a href="#players" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]">3. How They Connect</a>
+        <a href="#graphs" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]">4. Interactive Graphs</a>
+        <a href="#quiz" class="px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">5. Quick Quiz</a>
+        <button id="theme-toggle-btn" type="button" class="px-2.5 py-1.5 rounded-full text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer" aria-label="Toggle light and dark theme">Theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8">
+
+    <!-- HERO SECTION -->
+    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+          <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+          Freshman Biology Interactive Guide
+        </span>
+        <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)]">
+          Photosystem II &rarr; Photosystem I &rarr; ATP Synthase
+        </span>
+      </div>
+
+      <div class="space-y-2.5 max-w-4xl">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-tight">
+          How Plants Turn Sunlight into Cell Batteries
+        </h1>
+        <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+          Inside every green leaf, billions of microscopic solar panels capture sunlight and turn it into chemical energy.
+          Three protein machines do the heavy lifting: <strong class="text-[var(--foreground)]">Photosystem II</strong>,
+          <strong class="text-[var(--foreground)]">Photosystem I</strong>, and
+          <strong class="text-[var(--foreground)]">ATP Synthase</strong>.
+          Think of them as a <strong class="text-[var(--foreground)]">solar-powered relay race</strong> coupled to a
+          <strong class="text-[var(--foreground)]">hydroelectric dam</strong>!
+        </p>
+      </div>
+
+      <!-- Big Picture Photosynthesis Map -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">The Big Picture of Photosynthesis</span>
+          <span class="text-xs font-mono text-[var(--muted-foreground)]">6 CO<sub>2</sub> + 6 H<sub>2</sub>O + Sunlight &rarr; C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub></span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-stretch">
+          <div class="rounded-xl border-2 border-[var(--primary)] bg-[var(--card)] p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-[var(--primary)]">STAGE 1 (THIS PAGE!)</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">Thylakoid</span>
+            </div>
+            <div class="text-sm font-semibold">Light-Dependent Reactions</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              <strong>PSII</strong>, <strong>PSI</strong>, and <strong>ATP Synthase</strong> use <strong>sunlight + H<sub>2</sub>O</strong> to release <strong>O<sub>2</sub></strong> and charge up two energy carriers: <strong>ATP</strong> and <strong>NADPH</strong>.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 flex flex-col justify-center space-y-2">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">ENERGY HANDOFF</div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+              <span class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">ATP (Battery)</span>
+              <span>+</span>
+              <span class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)]">NADPH (e<sup>&minus;</sup> Truck)</span>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Charged molecules travel out into the stroma to power sugar-building, then return empty (<strong>ADP</strong> &amp; <strong>NADP<sup>+</sup></strong>) to get recharged!
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-[var(--muted-foreground)]">STAGE 2 (NEXT STEP)</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-[var(--content)] border border-[var(--border)] text-[var(--muted-foreground)]">Stroma</span>
+            </div>
+            <div class="text-sm font-semibold">Calvin Cycle</div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Uses the <strong>ATP</strong> and <strong>NADPH</strong> from Stage 1 plus <strong>CO<sub>2</sub></strong> from the air to build <strong>glucose (sugar)</strong> &mdash; plant food!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Classic Freshman Bio FAQ Callout -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5 flex items-start gap-3">
+        <div class="w-7 h-7 rounded-lg bg-[var(--warning)]/20 text-[var(--warning)] flex items-center justify-center font-bold text-sm shrink-0">?</div>
+        <div class="text-xs sm:text-sm leading-relaxed">
+          <strong class="text-[var(--foreground)]">Wait&mdash;why does Photosystem II happen <em>before</em> Photosystem I?!</strong>
+          <span class="text-[var(--muted-foreground)]">
+            Great catch! Scientists discovered Photosystem I first (in the late 1950s) and named it "I." A few years later, they discovered the machine that starts the chain earlier&mdash;so it got stuck with the name "Photosystem II." Always remember: <strong class="text-[var(--foreground)]">2 goes first, 1 goes second!</strong>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: WHERE DOES THIS HAPPEN? (CHLOROPLAST ZOOM-IN + IMAGE 1) -->
+    <section id="where" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div class="space-y-1">
+          <div class="text-xs font-semibold uppercase tracking-wide text-[var(--primary)]">Section 1 &middot; Location &amp; Anatomy</div>
+          <h2 class="text-xl font-bold">Where Inside the Plant Does This Happen?</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">
+            Zoom inside a leaf cell into a <strong class="text-[var(--foreground)]">chloroplast</strong>. Click the numbered pins on the illustration to explore each part!
+          </p>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+          <span>Leaf</span> &rarr; <span>Plant Cell</span> &rarr; <strong class="text-[var(--foreground)]">Chloroplast</strong> &rarr; <strong class="text-[var(--primary)]">Thylakoid Membrane</strong>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Annotated Illustration 1 -->
+        <div class="lg:col-span-7 space-y-2">
+          <div class="relative rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--content)] aspect-video">
+            <img id="img-chloroplast" src="./images/chloroplast.jpg" alt="Cutaway 3D illustration of a plant chloroplast showing double outer membrane, gel-like stroma, and green stacks of thylakoid discs called grana" class="w-full h-full object-cover block" />
+            <!-- Interactive Hotspot Pins (coordinates tuned to the generated chloroplast cutaway) -->
+            <button type="button" data-chloro="membrane" class="hotspot-pin active absolute w-8 h-8 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs border-2 border-white shadow-lg flex items-center justify-center cursor-pointer" style="left: 52%; top: 17%;" aria-label="Pin 1: Outer & Inner Membrane">1</button>
+            <button type="button" data-chloro="stroma" class="hotspot-pin absolute w-8 h-8 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs border-2 border-white shadow-lg flex items-center justify-center cursor-pointer" style="left: 59%; top: 64%;" aria-label="Pin 2: Stroma">2</button>
+            <button type="button" data-chloro="thylakoid" class="hotspot-pin absolute w-8 h-8 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs border-2 border-white shadow-lg flex items-center justify-center cursor-pointer" style="left: 50%; top: 42%;" aria-label="Pin 3: Thylakoid Disc">3</button>
+            <button type="button" data-chloro="granum" class="hotspot-pin absolute w-8 h-8 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs border-2 border-white shadow-lg flex items-center justify-center cursor-pointer" style="left: 30%; top: 53%;" aria-label="Pin 4: Granum Stack">4</button>
+            <div class="absolute bottom-2 left-2 px-2.5 py-1 rounded-md bg-black/65 text-white text-xs backdrop-blur-sm">
+              Click any pin (1&ndash;4) to inspect
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail Panel for Chloroplast Hotspots -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-chloro="membrane" class="chloro-tab text-left px-3 py-2 rounded-xl border border-[var(--primary)] bg-[var(--content)] text-xs font-semibold cursor-pointer">1. Double Membrane</button>
+            <button type="button" data-chloro="stroma" class="chloro-tab text-left px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-medium cursor-pointer">2. Stroma (Fluid)</button>
+            <button type="button" data-chloro="thylakoid" class="chloro-tab text-left px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-medium cursor-pointer">3. Thylakoid Disc</button>
+            <button type="button" data-chloro="granum" class="chloro-tab text-left px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] text-xs font-medium cursor-pointer">4. Granum (Stack)</button>
+          </div>
+
+          <div id="chloro-detail" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5 text-xs text-[var(--muted-foreground)] leading-relaxed">
+            <strong class="text-[var(--foreground)]">Key Geography to Remember:</strong> Every thylakoid disc is like a flat water balloon. Its outer skin is the <strong class="text-[var(--foreground)]">thylakoid membrane</strong> (where PSII, PSI, and ATP Synthase sit!). The fluid <em>outside</em> the balloon is the <strong class="text-[var(--foreground)]">stroma</strong>, and the tight space <em>inside</em> the balloon is the <strong class="text-[var(--foreground)]">thylakoid lumen</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE LIVE SIMULATOR -->
+    <section id="simulator" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1">
+          <div class="text-xs font-semibold uppercase tracking-wide text-[var(--primary)]">Section 2 &middot; Interactive Lab Simulation</div>
+          <h2 class="text-xl font-bold">Watch PSII, PSI &amp; ATP Synthase Work Together</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">
+            Adjust the sunlight, step through each stage, click any protein on the membrane, or run a <strong class="text-[var(--foreground)]">"Break the Chain" experiment</strong> to see how all three depend on each other!
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="sim-play-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer flex items-center gap-1.5">
+            <span id="sim-play-icon">&#10074;&#10074;</span>
+            <span id="sim-play-label">Pause</span>
+          </button>
+          <button id="sim-reset-btn" type="button" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--content)] text-xs font-medium hover:border-[var(--primary)] cursor-pointer">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Controls Row 1: Sunlight Slider & Experiment Mode -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5">
+        <div class="lg:col-span-5 flex flex-col justify-center gap-1.5 min-w-0">
+          <div class="flex items-center justify-between text-xs">
+            <label for="sunlight-slider" class="font-semibold text-[var(--foreground)]">Sunlight Intensity</label>
+            <span id="sunlight-readout" class="font-mono tabular-nums font-semibold text-[var(--primary)]">80% (Sunny Day)</span>
+          </div>
+          <input id="sunlight-slider" type="range" min="0" max="100" value="80" class="w-full accent-[var(--primary)] cursor-pointer" />
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col justify-center gap-1.5 min-w-0">
+          <div class="text-xs font-semibold text-[var(--foreground)]">Cause-and-Effect Experiments ("Break the Chain!")</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-exp="normal" class="exp-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Normal Operation</button>
+            <button type="button" data-exp="block-ps2" class="exp-btn px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">Block PSII</button>
+            <button type="button" data-exp="leak" class="exp-btn px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">Poke Hole in Membrane (Leak H<sup>+</sup>)</button>
+            <button type="button" data-exp="dark" class="exp-btn px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">Turn Off Sunlight</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Experiment Feedback Banner -->
+      <div id="exp-banner" class="hidden rounded-xl border border-[var(--warning)]/50 bg-[var(--warning)]/10 p-3.5 text-xs sm:text-sm leading-relaxed"></div>
+
+      <!-- Canvas Container (Responsive Horizontal Scroll on Very Narrow Screens) -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] overflow-x-auto thin-scroll">
+        <div class="min-w-[740px] relative">
+          <canvas id="sim-canvas" class="w-full block cursor-pointer" style="height: 390px;"></canvas>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">O<sub>2</sub> Released (from PSII)</div>
+          <div id="stat-o2" class="text-lg font-bold font-mono tabular-nums text-[var(--foreground)]">0 /s</div>
+          <div class="h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+            <div id="bar-o2" class="h-full rounded-full transition-all duration-300" style="width: 70%; background: var(--chart-2);"></div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">H<sup>+</sup> Dam Charge (&Delta;pH)</div>
+          <div id="stat-ph" class="text-lg font-bold font-mono tabular-nums text-[var(--foreground)]">pH 5.2 vs 7.9</div>
+          <div class="h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+            <div id="bar-ph" class="h-full rounded-full transition-all duration-300" style="width: 80%; background: var(--chart-3);"></div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">NADPH Made (by PSI)</div>
+          <div id="stat-nadph" class="text-lg font-bold font-mono tabular-nums text-[var(--foreground)]">0 /s</div>
+          <div class="h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+            <div id="bar-nadph" class="h-full rounded-full transition-all duration-300" style="width: 70%; background: var(--chart-4);"></div>
+          </div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 space-y-1">
+          <div class="text-xs text-[var(--muted-foreground)]">ATP Made (ATP Synthase)</div>
+          <div id="stat-atp" class="text-lg font-bold font-mono tabular-nums text-[var(--foreground)]">0 /s</div>
+          <div class="h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
+            <div id="bar-atp" class="h-full rounded-full transition-all duration-300" style="width: 75%; background: var(--chart-1);"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6-Step Guided Walkthrough Strip -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Step-by-Step Story (Click any step to spotlight it above)</span>
+          <div class="flex items-center gap-1.5">
+            <button id="step-prev" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium hover:border-[var(--primary)] cursor-pointer">&larr; Prev</button>
+            <button id="step-next" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium hover:border-[var(--primary)] cursor-pointer">Next &rarr;</button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap thin-scroll pb-1">
+          <button type="button" data-step="0" class="step-pill px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">All Steps</button>
+          <button type="button" data-step="1" class="step-pill px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer">1. PSII Absorbs Light</button>
+          <button type="button" data-step="2" class="step-pill px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer">2. Water Splits (O<sub>2</sub>)</button>
+          <button type="button" data-step="3" class="step-pill px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer">3. ETC Pumps H<sup>+</sup></button>
+          <button type="button" data-step="4" class="step-pill px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer">4. PSI Re-Energizes e<sup>&minus;</sup></button>
+          <button type="button" data-step="5" class="step-pill px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer">5. NADPH Built</button>
+          <button type="button" data-step="6" class="step-pill px-3 py-1.5 rounded-full text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer">6. ATP Synthase Spins</button>
+        </div>
+
+        <div id="step-card" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: MEET THE 3 STAR PLAYERS & HOW THEY ARE RELATED -->
+    <section id="players" class="space-y-6">
+      <!-- Annotated Molecular Illustrations Gallery -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="space-y-1">
+          <div class="text-xs font-semibold uppercase tracking-wide text-[var(--primary)]">Section 3 &middot; Molecular Close-Ups &amp; Teamwork</div>
+          <h2 class="text-xl font-bold">Meet the Three Star Players (and How They Rely on Each Other)</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">
+            Explore the 3D molecular views below, then inspect each machine's exact role and how they link together.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Image 2: Thylakoid Membrane Overview -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] overflow-hidden flex flex-col">
+            <div class="relative aspect-video bg-[var(--background)]">
+              <img id="img-membrane" src="./images/thylakoid_membrane.jpg" alt="3D molecular cross-section of the thylakoid membrane showing Photosystem II, Cytochrome b6f proton pump, Photosystem I, and ATP Synthase from left to right" class="w-full h-full object-cover block" />
+              <button type="button" data-mem="ps2" class="hotspot-pin active absolute w-7 h-7 rounded-full bg-[var(--success)] text-white font-bold text-xs border-2 border-white shadow flex items-center justify-center cursor-pointer" style="left: 18%; top: 52%;">A</button>
+              <button type="button" data-mem="etc" class="hotspot-pin absolute w-7 h-7 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs border-2 border-white shadow flex items-center justify-center cursor-pointer" style="left: 41%; top: 53%;">B</button>
+              <button type="button" data-mem="ps1" class="hotspot-pin absolute w-7 h-7 rounded-full bg-[var(--success)] text-white font-bold text-xs border-2 border-white shadow flex items-center justify-center cursor-pointer" style="left: 63%; top: 54%;">C</button>
+              <button type="button" data-mem="atp" class="hotspot-pin absolute w-7 h-7 rounded-full bg-[var(--warning)] text-black font-bold text-xs border-2 border-white shadow flex items-center justify-center cursor-pointer" style="left: 85%; top: 34%;">D</button>
+            </div>
+            <div class="p-4 space-y-2 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold">The Thylakoid Assembly Line</span>
+                <span class="text-xs text-[var(--muted-foreground)]">Tap A&ndash;D above</span>
+              </div>
+              <p id="mem-caption" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                <!-- Populated by JS -->
+              </p>
+            </div>
+          </div>
+
+          <!-- Image 3: ATP Synthase Close-up -->
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] overflow-hidden flex flex-col">
+            <div class="relative aspect-video bg-[var(--background)]">
+              <img id="img-atp" src="./images/atp_synthase.jpg" alt="3D molecular close-up of ATP Synthase showing the membrane-embedded rotor ring, central spinning stalk, and amber catalytic head synthesizing ATP" class="w-full h-full object-cover block" />
+              <button type="button" data-turbine="channel" class="hotspot-pin active absolute w-7 h-7 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs border-2 border-white shadow flex items-center justify-center cursor-pointer" style="left: 55%; top: 29%;">1</button>
+              <button type="button" data-turbine="stalk" class="hotspot-pin absolute w-7 h-7 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs border-2 border-white shadow flex items-center justify-center cursor-pointer" style="left: 49.5%; top: 52%;">2</button>
+              <button type="button" data-turbine="head" class="hotspot-pin absolute w-7 h-7 rounded-full bg-[var(--warning)] text-black font-bold text-xs border-2 border-white shadow flex items-center justify-center cursor-pointer" style="left: 49.5%; top: 75%;">3</button>
+            </div>
+            <div class="p-4 space-y-2 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-bold">Close-Up: ATP Synthase Molecular Turbine</span>
+                <span class="text-xs text-[var(--muted-foreground)]">Tap 1&ndash;3 above</span>
+              </div>
+              <p id="turbine-caption" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                <!-- Populated by JS -->
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Comparison Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- PSII Card -->
+          <article class="card-hover rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--success)]/15 text-[var(--success)]">1st in Line</span>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">P680 Chlorophyll</span>
+            </div>
+            <div>
+              <h3 class="text-base font-bold">Photosystem II (PSII)</h3>
+              <div class="text-xs text-[var(--primary)] font-medium">Analogy: Solar Kickoff Charger + Water Splitter</div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              Chlorophyll molecules inside PSII absorb a photon of sunlight and blast electrons to a high energy level. To replace the electrons it just sent away, PSII rips apart water molecules (<strong class="text-[var(--foreground)]">photolysis</strong>), releasing <strong class="text-[var(--foreground)]">O<sub>2</sub></strong> gas and leaving behind <strong class="text-[var(--foreground)]">H<sup>+</sup></strong> protons inside the thylakoid!
+            </p>
+            <div class="mt-auto pt-3 border-t border-[var(--border)] space-y-1.5 text-xs">
+              <div><strong class="text-[var(--foreground)]">Inputs:</strong> Sunlight + H<sub>2</sub>O</div>
+              <div><strong class="text-[var(--foreground)]">Outputs:</strong> Excited e<sup>&minus;</sup> + H<sup>+</sup> (in lumen) + O<sub>2</sub> gas</div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">
+                <strong class="text-[var(--foreground)]">Link to team:</strong> Supplies electrons to the ETC &amp; PSI, AND starts filling the lumen with H<sup>+</sup> for ATP Synthase.
+              </div>
+            </div>
+          </article>
+
+          <!-- PSI Card -->
+          <article class="card-hover rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--primary)]/15 text-[var(--primary)]">2nd in Line</span>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">P700 Chlorophyll</span>
+            </div>
+            <div>
+              <h3 class="text-base font-bold">Photosystem I (PSI)</h3>
+              <div class="text-xs text-[var(--primary)] font-medium">Analogy: Booster Station &amp; Delivery Loader</div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              After electrons finish powering the Electron Transport Chain's H<sup>+</sup> pump, they arrive at PSI low on energy. PSI absorbs a <strong class="text-[var(--foreground)]">second photon of sunlight</strong>, re-energizes those electrons, and hands them to an enzyme (<strong class="text-[var(--foreground)]">NADP<sup>+</sup> reductase</strong>) that loads them onto NADP<sup>+</sup> to create <strong class="text-[var(--foreground)]">NADPH</strong>.
+            </p>
+            <div class="mt-auto pt-3 border-t border-[var(--border)] space-y-1.5 text-xs">
+              <div><strong class="text-[var(--foreground)]">Inputs:</strong> Sunlight + Tired e<sup>&minus;</sup> (from ETC) + NADP<sup>+</sup> + H<sup>+</sup></div>
+              <div><strong class="text-[var(--foreground)]">Outputs:</strong> NADPH (charged electron carrier)</div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">
+                <strong class="text-[var(--foreground)]">Link to team:</strong> Depends on PSII for replacement electrons; removes H<sup>+</sup> from stroma, keeping the H<sup>+</sup> gradient steep!
+              </div>
+            </div>
+          </article>
+
+          <!-- ATP Synthase Card -->
+          <article class="card-hover rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--warning)]/20 text-[var(--warning)]">The Payoff</span>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">Chemiosmosis</span>
+            </div>
+            <div>
+              <h3 class="text-base font-bold">ATP Synthase</h3>
+              <div class="text-xs text-[var(--primary)] font-medium">Analogy: Hydroelectric Dam Turbine</div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+              ATP Synthase does <strong class="text-[var(--foreground)]">NOT absorb sunlight directly!</strong> Instead, the thylakoid lumen is now packed with H<sup>+</sup> protons trying to escape into the less-crowded stroma. The only open exit is ATP Synthase. As H<sup>+</sup> rushes through, it physically spins the protein like a waterwheel, smashing ADP + P<sub>i</sub> together into <strong class="text-[var(--foreground)]">ATP</strong>!
+            </p>
+            <div class="mt-auto pt-3 border-t border-[var(--border)] space-y-1.5 text-xs">
+              <div><strong class="text-[var(--foreground)]">Inputs:</strong> High H<sup>+</sup> pressure + ADP + P<sub>i</sub></div>
+              <div><strong class="text-[var(--foreground)]">Outputs:</strong> ATP (cell energy currency)</div>
+              <div class="p-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">
+                <strong class="text-[var(--foreground)]">Link to team:</strong> Powered 100% by the H<sup>+</sup> proton gradient created by PSII, the ETC pump, and PSI!
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Relationship Switcher: Two Connected Flows -->
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold">How Are They Related? Two Linked Flows!</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Toggle between the two invisible "pipelines" that tie PSII, PSI, and ATP Synthase into one unstoppable system.</p>
+            </div>
+            <div class="flex items-center gap-1.5 bg-[var(--card)] p-1 rounded-xl border border-[var(--border)]">
+              <button type="button" data-flow="electrons" class="flow-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">1. Electron Relay (e<sup>&minus;</sup>)</button>
+              <button type="button" data-flow="protons" class="flow-tab px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)] cursor-pointer">2. Proton Dam (H<sup>+</sup>)</button>
+              <button type="button" data-flow="both" class="flow-tab px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)] cursor-pointer">3. Why Both Matter</button>
+            </div>
+          </div>
+
+          <div id="flow-diagram-box" class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE BIOLOGY GRAPHS -->
+    <section id="graphs" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div class="space-y-1">
+          <div class="text-xs font-semibold uppercase tracking-wide text-[var(--primary)]">Section 4 &middot; Data &amp; Graphs</div>
+          <h2 class="text-xl font-bold">Interactive Biology Graphs</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">
+            Biologists love graphs because they show <em>why</em> these reactions behave the way they do. Switch tabs and interact with all four graphs below!
+          </p>
+        </div>
+      </div>
+
+      <!-- Graph Selector Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto whitespace-nowrap thin-scroll pb-1">
+        <button type="button" data-graph="zscheme" class="graph-tab px-3.5 py-2 rounded-xl text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
+          1. Electron Energy ("Z-Scheme")
+        </button>
+        <button type="button" data-graph="lightcurve" class="graph-tab px-3.5 py-2 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+          2. Light Intensity vs. ATP &amp; O<sub>2</sub> Rate
+        </button>
+        <button type="button" data-graph="phgrad" class="graph-tab px-3.5 py-2 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+          3. Proton Gradient (pH) &amp; ATP Synthase
+        </button>
+        <button type="button" data-graph="spectrum" class="graph-tab px-3.5 py-2 rounded-xl text-xs font-medium border border-[var(--border)] bg-[var(--content)] cursor-pointer">
+          4. Why Leaves Are Green (Absorption)
+        </button>
+      </div>
+
+      <!-- GRAPH PANEL 1: Z-SCHEME -->
+      <div id="graph-panel-zscheme" class="graph-panel space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5">
+          <div class="text-xs sm:text-sm">
+            <strong class="text-[var(--foreground)]">The Electron Energy Rollercoaster (Z-Scheme):</strong>
+            <span class="text-[var(--muted-foreground)]">Click any dot on the curve to see why two separate light boosts (PSII &amp; PSI) are needed!</span>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer shrink-0">
+            <input id="z-show-atp" type="checkbox" checked class="accent-[var(--primary)]" />
+            Highlight where H<sup>+</sup> pump powers ATP Synthase
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div class="lg:col-span-8 rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 overflow-x-auto thin-scroll">
+            <div class="min-w-[540px]">
+              <svg id="zscheme-svg" viewBox="0 0 680 320" class="w-full h-auto block" role="img" aria-label="Z-Scheme graph showing electron energy jumping at Photosystem II, dropping along the electron transport chain to pump protons, jumping again at Photosystem I, and ending in NADPH"></svg>
+            </div>
+          </div>
+          <div id="zscheme-info" class="lg:col-span-4 rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 flex flex-col justify-between gap-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- GRAPH PANEL 2: LIGHT INTENSITY VS PHOTOSYNTHESIS RATE -->
+      <div id="graph-panel-lightcurve" class="graph-panel hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5">
+          <div class="flex flex-wrap items-center gap-4 min-w-0">
+            <label class="flex items-center gap-2.5 text-xs font-semibold">
+              Test Light Level:
+              <input id="lc-slider" type="range" min="0" max="100" value="45" class="accent-[var(--primary)] w-32 sm:w-44 cursor-pointer" />
+              <span id="lc-val" class="font-mono tabular-nums text-[var(--primary)]">45%</span>
+            </label>
+            <div class="flex items-center gap-1.5 text-xs">
+              <span class="text-[var(--muted-foreground)]">Calvin Cycle / CO<sub>2</sub>:</span>
+              <button type="button" data-co2="normal" class="co2-btn px-2.5 py-1 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Normal CO<sub>2</sub></button>
+              <button type="button" data-co2="low" class="co2-btn px-2.5 py-1 rounded-lg font-medium border border-[var(--border)] bg-[var(--card)] cursor-pointer">Low CO<sub>2</sub></button>
+            </div>
+          </div>
+          <span id="lc-zone-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[var(--success)]/15 text-[var(--success)]">Light-Limited Zone</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div class="lg:col-span-8 rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 overflow-x-auto thin-scroll">
+            <div class="min-w-[520px]">
+              <svg id="lightcurve-svg" viewBox="0 0 660 300" class="w-full h-auto block" role="img" aria-label="Graph of Light Intensity versus Photosynthesis Rate showing a sharp rise followed by a plateau"></svg>
+            </div>
+          </div>
+          <div id="lc-info" class="lg:col-span-4 rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- GRAPH PANEL 3: PROTON GRADIENT & pH OVER TIME -->
+      <div id="graph-panel-phgrad" class="graph-panel hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5">
+          <label class="flex items-center gap-2.5 text-xs font-semibold">
+            Scrub Time:
+            <input id="ph-time-slider" type="range" min="0" max="60" value="25" class="accent-[var(--primary)] w-36 sm:w-48 cursor-pointer" />
+            <span id="ph-time-val" class="font-mono tabular-nums text-[var(--primary)]">25s (Light ON)</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
+            <input id="ph-leak-toggle" type="checkbox" class="accent-[var(--primary)]" />
+            Simulate Leaky Membrane (H<sup>+</sup> escapes!)
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div class="lg:col-span-8 rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 overflow-x-auto thin-scroll">
+            <div class="min-w-[520px]">
+              <svg id="phgrad-svg" viewBox="0 0 660 300" class="w-full h-auto block" role="img" aria-label="Graph showing Stroma pH and Thylakoid Lumen pH diverging when light is turned on and converging in the dark"></svg>
+            </div>
+          </div>
+          <div id="phgrad-info" class="lg:col-span-4 rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- GRAPH PANEL 4: CHLOROPHYLL ABSORPTION SPECTRUM -->
+      <div id="graph-panel-spectrum" class="graph-panel hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5">
+          <label class="flex items-center gap-2.5 text-xs font-semibold">
+            Test Light Color (Wavelength):
+            <input id="spec-slider" type="range" min="400" max="700" value="680" class="accent-[var(--primary)] w-36 sm:w-48 cursor-pointer" />
+            <span id="spec-val" class="font-mono tabular-nums font-bold">680 nm (Red &mdash; PSII Peak!)</span>
+          </label>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-wl="435" class="wl-preset px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs cursor-pointer">Blue (435nm)</button>
+            <button type="button" data-wl="540" class="wl-preset px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs cursor-pointer">Green (540nm)</button>
+            <button type="button" data-wl="680" class="wl-preset px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs cursor-pointer">PSII (680nm)</button>
+            <button type="button" data-wl="700" class="wl-preset px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs cursor-pointer">PSI (700nm)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <div class="lg:col-span-8 rounded-xl border border-[var(--border)] bg-[var(--content)] p-3 overflow-x-auto thin-scroll">
+            <div class="min-w-[520px]">
+              <svg id="spectrum-svg" viewBox="0 0 660 300" class="w-full h-auto block" role="img" aria-label="Chlorophyll a and Chlorophyll b light absorption spectrum showing strong absorption in blue and red light and low absorption in green light"></svg>
+            </div>
+          </div>
+          <div id="spec-info" class="lg:col-span-4 rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: FLASH GLOSSARY & CHECK YOUR UNDERSTANDING QUIZ -->
+    <section id="quiz" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Vocabulary Cheat Sheet -->
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+        <div class="space-y-1">
+          <div class="text-xs font-semibold uppercase tracking-wide text-[var(--primary)]">Study Aid</div>
+          <h2 class="text-lg font-bold">Freshman Bio Vocab Decoder</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Tap any biology word for a plain-English translation.</p>
+        </div>
+
+        <div id="glossary-pills" class="flex flex-wrap gap-1.5">
+          <!-- Populated by JS -->
+        </div>
+
+        <div id="glossary-box" class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-4 space-y-1.5 min-h-[110px]">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Interactive 5-Question Quiz -->
+      <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="space-y-0.5">
+            <div class="text-xs font-semibold uppercase tracking-wide text-[var(--primary)]">Section 5 &middot; Check Your Understanding</div>
+            <h2 class="text-lg font-bold">Quick 5-Question Bio Check</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="quiz-score-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[var(--content)] border border-[var(--border)] font-mono tabular-nums">Score: 0 / 5</span>
+            <button id="quiz-restart-btn" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--content)] text-xs font-medium hover:border-[var(--primary)] cursor-pointer">Restart</button>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="h-2 rounded-full bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+          <div id="quiz-progress" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 20%;"></div>
+        </div>
+
+        <div id="quiz-container" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-[var(--muted-foreground)] py-4 border-t border-[var(--border)]">
+      Interactive Freshman Biology Guide &middot; Photosystem II, Photosystem I &amp; ATP Synthase
+    </footer>
+  </main>
+
+  <script>
+    /* =====================================================================
+       THEME HELPERS (Adapts smoothly to light & dark Antigravity themes)
+       ===================================================================== */
+    function getThemeColors() {
+      const style = getComputedStyle(document.documentElement);
+      const isLight = document.documentElement.classList.contains('light');
+      const getVar = (name, fallback) => {
+        const v = style.getPropertyValue(name).trim();
+        return v || fallback;
+      };
+      return {
+        isLight,
+        bg: getVar('--background', isLight ? '#ffffff' : '#111827'),
+        content: getVar('--content', isLight ? '#f8fafc' : '#1e293b'),
+        card: getVar('--card', isLight ? '#ffffff' : '#0f172a'),
+        border: getVar('--border', isLight ? '#cbd5e1' : '#334155'),
+        fg: getVar('--foreground', isLight ? '#0f172a' : '#f8fafc'),
+        muted: getVar('--muted-foreground', isLight ? '#475569' : '#94a3b8'),
+        primary: getVar('--primary', '#2563eb'),
+        success: getVar('--success', '#16a34a'),
+        warning: getVar('--warning', '#d97706'),
+        error: getVar('--error', '#dc2626'),
+        c1: getVar('--chart-1', '#f59e0b'),
+        c2: getVar('--chart-2', '#10b981'),
+        c3: getVar('--chart-3', '#38bdf8'),
+        c4: getVar('--chart-4', '#8b5cf6'),
+        c5: getVar('--chart-5', '#ec4899'),
+        c6: getVar('--chart-6', '#14b8a6')
+      };
+    }
+
+    /* =====================================================================
+       SECTION 1: CHLOROPLAST ANATOMY HOTSPOTS
+       ===================================================================== */
+    const chloroData = {
+      membrane: {
+        title: '1. Outer & Inner Membrane (The Factory Walls)',
+        tag: 'Protection & Gatekeeping',
+        desc: 'Just like a real power plant has a fence around it, a chloroplast is wrapped in two smooth membranes. They protect the machinery inside and control what enters (like water and CO₂) and what leaves (like oxygen and sugar).',
+        fact: 'Fun Fact: Scientists think chloroplasts used to be free-living photosynthetic bacteria billions of years ago — that is why they have a double membrane and their own tiny loop of DNA!'
+      },
+      stroma: {
+        title: '2. Stroma (The Open Workspace)',
+        tag: 'Fluid Surrounding the Stacks',
+        desc: 'The stroma is the watery, enzyme-rich gel filling the inside of the chloroplast. This is where finished ATP and NADPH pop out after the light reactions, ready to power the Calvin Cycle (Stage 2) to build glucose!',
+        fact: 'pH Check: During sunlight, the stroma has fewer H⁺ protons, making it slightly basic (around pH 8).'
+      },
+      thylakoid: {
+        title: '3. Thylakoid Disc & Membrane (The Solar Panels!)',
+        tag: 'Home of PSII, PSI & ATP Synthase',
+        desc: 'Each green coin-shaped pancake is a thylakoid. Photosystem II, the Electron Transport Chain, Photosystem I, and ATP Synthase are all built right into its membrane wall! Inside the hollow center (the lumen) is where H⁺ protons get packed tight.',
+        fact: 'Why green? The membrane is stuffed with chlorophyll pigment molecules that absorb blue and red light and reflect green light.'
+      },
+      granum: {
+        title: '4. Granum (Stack of Solar Pancakes)',
+        tag: 'Maximizing Surface Area',
+        desc: 'A stack of thylakoid discs is called a granum (plural: grana). Stacking them like pancakes packs a HUGE amount of thylakoid membrane surface area into a tiny chloroplast so the plant can catch as much sunlight as possible!',
+        fact: 'Thin bridges (stroma lamellae) connect neighboring stacks together into one shared internal space.'
+      }
+    };
+
+    function selectChloro(key) {
+      const d = chloroData[key];
+      if (!d) return;
+      document.querySelectorAll('[data-chloro]').forEach(el => {
+        const isMatch = el.getAttribute('data-chloro') === key;
+        if (el.classList.contains('hotspot-pin')) {
+          el.classList.toggle('active', isMatch);
+        } else {
+          el.classList.toggle('border-[var(--primary)]', isMatch);
+          el.classList.toggle('bg-[var(--content)]', isMatch);
+          el.classList.toggle('font-semibold', isMatch);
+          el.classList.toggle('border-[var(--border)]', !isMatch);
+          el.classList.toggle('bg-[var(--card)]', !isMatch);
+        }
+      });
+      document.getElementById('chloro-detail').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold">${d.title}</h3>
+          <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--primary)]">${d.tag}</span>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${d.desc}</p>
+        <div class="text-xs p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">${d.fact}</div>
+      `;
+    }
+    document.querySelectorAll('[data-chloro]').forEach(el => {
+      el.addEventListener('click', () => selectChloro(el.getAttribute('data-chloro')));
+    });
+    selectChloro('thylakoid');
+
+    /* =====================================================================
+       SECTION 3: ILLUSTRATION HOTSPOTS (MEMBRANE + ATP TURBINE)
+       ===================================================================== */
+    const memCaptions = {
+      ps2: '<strong>A. Photosystem II (PSII):</strong> Green solar collector on the left. Sunlight energizes its electrons, and it splits H₂O underneath (in the lumen) into O₂ bubbles + H⁺ protons + replacement electrons!',
+      etc: '<strong>B. Electron Transport Chain (Cytochrome b₆f):</strong> The purple-indigo bridge in the middle. As electrons pass through from PSII toward PSI, it uses their energy to pump extra H⁺ protons down into the crowded lumen!',
+      ps1: '<strong>C. Photosystem I (PSI):</strong> Second green solar collector. Catches a fresh beam of sunlight to re-energize the tired electrons arriving from the ETC so they can turn NADP⁺ into NADPH in the stroma!',
+      atp: '<strong>D. ATP Synthase:</strong> The glowing golden mushroom-shaped turbine on the right. Crowded H⁺ ions from the lumen rush upward through it into the stroma, spinning it to crank out ATP!'
+    };
+    function selectMem(key) {
+      document.querySelectorAll('[data-mem]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-mem') === key);
+      });
+      document.getElementById('mem-caption').innerHTML = memCaptions[key];
+    }
+    document.querySelectorAll('[data-mem]').forEach(btn => {
+      btn.addEventListener('click', () => selectMem(btn.getAttribute('data-mem')));
+    });
+    selectMem('ps2');
+
+    const turbineCaptions = {
+      channel: '<strong>1. Rotor Ring &amp; Proton Channel (F<sub>o</sub>):</strong> Sits inside the thylakoid membrane (flipped here so you can watch cyan H⁺ protons streaming straight down from the crowded lumen). Like rushing water pushing a waterwheel, H⁺ forces this cyan ring to spin!',
+      stalk: '<strong>2. Spinning Central Shaft (&gamma; Stalk):</strong> Connected directly to the cyan rotor ring. As the ring spins inside the membrane, this glowing central axle rotates at over 100 revolutions per second!',
+      head: '<strong>3. Catalytic Head (F<sub>1</sub> Knob):</strong> Sticks out into the stroma (held steady by the blue side arm). As the shaft turns inside it, the amber-orange lobes change shape and physically squeeze ADP + Phosphate (P<sub>i</sub>) together to spark brand-new <strong>ATP</strong>!'
+    };
+    function selectTurbine(key) {
+      document.querySelectorAll('[data-turbine]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-turbine') === key);
+      });
+      document.getElementById('turbine-caption').innerHTML = turbineCaptions[key];
+    }
+    document.querySelectorAll('[data-turbine]').forEach(btn => {
+      btn.addEventListener('click', () => selectTurbine(btn.getAttribute('data-turbine')));
+    });
+    selectTurbine('channel');
+
+    /* =====================================================================
+       SECTION 3: RELATIONSHIP FLOW SWITCHER
+       ===================================================================== */
+    const flowContent = {
+      electrons: `
+        <div class="space-y-3">
+          <div class="text-xs font-semibold text-[var(--primary)]">FLOW 1: THE ELECTRON RELAY RACE (CONNECTING PSII &rarr; ETC &rarr; PSI)</div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">H<sub>2</sub>O splits</span>
+            <span class="text-[var(--muted-foreground)]">&rarr;</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[var(--success)]/15 text-[var(--success)] border border-[var(--success)]/40">PSII (Boost #1)</span>
+            <span class="text-[var(--muted-foreground)]">&rarr;</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">ETC (Pumps H<sup>+</sup>)</span>
+            <span class="text-[var(--muted-foreground)]">&rarr;</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[var(--primary)]/15 text-[var(--primary)] border border-[var(--primary)]/40">PSI (Boost #2)</span>
+            <span class="text-[var(--muted-foreground)]">&rarr;</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">NADPH (to Calvin Cycle)</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+            Electrons act like a baton in a relay race. <strong class="text-[var(--foreground)]">PSII</strong> grabs electrons from water and rockets them up in energy. They spend that energy sliding through the <strong class="text-[var(--foreground)]">ETC</strong>, then arrive tired at <strong class="text-[var(--foreground)]">PSI</strong>, which gives them a second sun-powered boost so they can be loaded into <strong class="text-[var(--foreground)]">NADPH</strong>. If PSII stops, PSI runs out of electrons!
+          </p>
+        </div>
+      `,
+      protons: `
+        <div class="space-y-3">
+          <div class="text-xs font-semibold text-[var(--warning)]">FLOW 2: THE PROTON HYDROELECTRIC DAM (CONNECTING PSII &amp; ETC &rarr; ATP SYNTHASE)</div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+            <span class="px-3 py-1.5 rounded-lg bg-[var(--success)]/15 text-[var(--success)] border border-[var(--success)]/40">PSII drops H<sup>+</sup> from H<sub>2</sub>O</span>
+            <span class="text-[var(--muted-foreground)]">+</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">ETC pumps H<sup>+</sup> into Lumen</span>
+            <span class="text-[var(--muted-foreground)]">&rarr;</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)]">High H<sup>+</sup> Pressure (pH ~5)</span>
+            <span class="text-[var(--muted-foreground)]">&rarr;</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[var(--warning)]/20 text-[var(--warning)] border border-[var(--warning)]/40">Spins ATP Synthase &rarr; ATP!</span>
+          </div>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+            Why does the electron relay matter to <strong class="text-[var(--foreground)]">ATP Synthase</strong>? Because three things build a giant pileup of H<sup>+</sup> protons inside the thylakoid lumen: (1) <strong class="text-[var(--foreground)]">PSII</strong> splitting water releases H<sup>+</sup> inside, (2) the <strong class="text-[var(--foreground)]">ETC</strong> uses PSII's electrons to pump more H<sup>+</sup> inside, and (3) <strong class="text-[var(--foreground)]">PSI</strong> consumes H<sup>+</sup> outside in the stroma to make NADPH! That imbalance creates proton pressure (<strong class="text-[var(--foreground)]">chemiosmosis</strong>) that spins ATP Synthase like water spinning a dam turbine.
+          </p>
+        </div>
+      `,
+      both: `
+        <div class="space-y-3">
+          <div class="text-xs font-semibold text-[var(--success)]">THE TEAM PAYOFF: BOTH ATP &amp; NADPH ARE REQUIRED TO MAKE SUGAR!</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="font-bold text-[var(--foreground)]">Without PSII...</div>
+              <div class="text-[var(--muted-foreground)]">No water splits &rarr; No O<sub>2</sub>, no electrons for the ETC or PSI, no H<sup>+</sup> pumping &rarr; Both NADPH and ATP shut down!</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="font-bold text-[var(--foreground)]">Without PSI...</div>
+              <div class="text-[var(--muted-foreground)]">Electrons pile up in a traffic jam at the end of the ETC &rarr; No NADPH is made, and the Calvin Cycle stalls!</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="font-bold text-[var(--foreground)]">Without ATP Synthase...</div>
+              <div class="text-[var(--muted-foreground)]">H<sup>+</sup> protons get trapped inside the lumen with nowhere to go, no ATP is built, and the cell can't assemble glucose!</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1">
+              <div class="font-bold text-[var(--foreground)]">Working Together!</div>
+              <div class="text-[var(--muted-foreground)]">Sunlight drives PSII &amp; PSI &rarr; Electron flow builds H<sup>+</sup> dam &rarr; ATP Synthase makes ATP + PSI makes NADPH &rarr; Calvin Cycle builds glucose!</div>
+            </div>
+          </div>
+        </div>
+      `
+    };
+
+    function selectFlow(key) {
+      document.querySelectorAll('.flow-tab').forEach(btn => {
+        const active = btn.getAttribute('data-flow') === key;
+        btn.classList.toggle('bg-[var(--primary)]', active);
+        btn.classList.toggle('text-[var(--primary-foreground)]', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('text-[var(--muted-foreground)]', !active);
+      });
+      document.getElementById('flow-diagram-box').innerHTML = flowContent[key];
+    }
+    document.querySelectorAll('.flow-tab').forEach(btn => {
+      btn.addEventListener('click', () => selectFlow(btn.getAttribute('data-flow')));
+    });
+    selectFlow('electrons');
+
+    /* =====================================================================
+       SECTION 2: LIVE ANIMATED THYLAKOID SIMULATOR (CANVAS)
+       ===================================================================== */
+    const simCanvas = document.getElementById('sim-canvas');
+    const simCtx = simCanvas.getContext('2d');
+
+    const simSteps = [
+      {
+        title: 'Full Light-Dependent Assembly Line (Steps 1–6 Running Together)',
+        body: 'Watch all three machines work in sync! Sunlight strikes <strong>PSII</strong> and <strong>PSI</strong>. Water splits at PSII (making O₂ bubbles), electrons zip along the membrane pumping <strong>H⁺</strong> protons down into the lumen, PSI charges up <strong>NADPH</strong>, and crowded H⁺ ions rush up through <strong>ATP Synthase</strong> to spin out <strong>ATP</strong>! Click any protein right on the canvas to zoom in on its step.',
+        focusX: null
+      },
+      {
+        title: 'Step 1: Sunlight Strikes Photosystem II (PSII)',
+        body: 'Packets of light energy called <strong>photons</strong> hit chlorophyll pigments inside <strong>Photosystem II</strong>. This energy excites electrons inside chlorophyll (P680) to a super-high energy state, launching them onto the Electron Transport Chain!',
+        focusX: 0.16
+      },
+      {
+        title: 'Step 2: Water Splits to Replace Electrons (Photolysis)',
+        body: 'Now PSII is missing electrons! It steals replacement electrons by splitting water molecules: <strong>2 H₂O &rarr; O₂ + 4 H⁺ + 4 e⁻</strong>. The <strong>O₂</strong> floats away as the oxygen you breathe, while the <strong>H⁺ protons</strong> stay trapped inside the thylakoid lumen, starting our proton buildup!',
+        focusX: 0.16
+      },
+      {
+        title: 'Step 3: Electron Transport Chain Pumps H⁺ Protons',
+        body: 'High-energy electrons ride from PSII through carrier proteins (like <strong>Cytochrome b₆f</strong>). As the electrons lose energy going downhill, Cytochrome b₆f uses that energy like a water pump to shove extra <strong>H⁺ protons</strong> from the stroma DOWN into the thylakoid lumen!',
+        focusX: 0.39
+      },
+      {
+        title: 'Step 4: Sunlight Re-Energizes Electrons at Photosystem I (PSI)',
+        body: 'By the time electrons arrive at <strong>Photosystem I</strong> (P700), they are low on energy. No problem! A <strong>second beam of sunlight</strong> hits PSI and boosts those electrons right back up to high energy!',
+        focusX: 0.61
+      },
+      {
+        title: 'Step 5: NADP⁺ Reductase Builds NADPH',
+        body: 'The newly supercharged electrons jump from PSI to a helper enzyme (<strong>NADP⁺ Reductase</strong>) on the stroma side. It combines <strong>NADP⁺ + H⁺ + 2 e⁻ &rarr; NADPH</strong> — a loaded "electron delivery truck" headed straight to the Calvin Cycle!',
+        focusX: 0.72
+      },
+      {
+        title: 'Step 6: H⁺ Rushes Through ATP Synthase & Spins Out ATP!',
+        body: 'The thylakoid lumen is now super crowded with H⁺ protons (low pH, acidic) compared to the stroma (high pH). Protons rush back out through <strong>ATP Synthase</strong> (<strong>chemiosmosis</strong>), spinning its rotor like a hydroelectric turbine to combine <strong>ADP + P<sub>i</sub> &rarr; ATP</strong>!',
+        focusX: 0.87
+      }
+    ];
+
+    const expMessages = {
+      normal: '',
+      'block-ps2': '<strong>Experiment — PSII Blocked (like certain herbicides):</strong> Water can no longer split and PSII stops sending electrons! Watch what happens next: the Electron Transport Chain stops pumping H⁺, PSI runs out of replacement electrons (NADPH drops!), and as the lumen H⁺ gradient drains, <strong>ATP Synthase slows to a stop too!</strong> This proves PSII kicks off the entire chain.',
+      leak: '<strong>Experiment — Leaky Thylakoid Membrane:</strong> Look closely! Sunlight is STILL hitting PSII &amp; PSI, O₂ is still bubbling, and NADPH is still being made... <strong>BUT</strong> the H⁺ protons are leaking right back out through the hole instead of going through ATP Synthase! Result: the proton dam collapses and <strong>ATP drops to near zero</strong>! This proves ATP Synthase runs on the H⁺ gradient, NOT directly on sunlight.',
+      dark: '<strong>Experiment — Pitch Dark (0% Sunlight):</strong> No photons hit PSII or PSI, so electron flow and H⁺ pumping stop immediately. Notice that <strong>ATP Synthase keeps spinning for a brief moment</strong> until the leftover H⁺ pressure in the lumen empties out—just like a dam turbine slowing down after the reservoir drains!'
+    };
+
+    const simState = {
+      running: true,
+      sunlight: 80,
+      savedSunlight: 80,
+      exp: 'normal',
+      step: 0,
+      protonGradient: 0.78, // 0..1 representing lumen H+ buildup
+      rotorAngle: 0,
+      time: 0,
+      photons: [],
+      electrons: [],
+      pumpedProtons: [],
+      lumenProtons: [],
+      o2Bubbles: [],
+      atpPops: [],
+      nadphPops: [],
+      leakedProtons: [],
+      rates: { o2: 0, nadph: 0, atp: 0 }
+    };
+
+    // Initialize ambient lumen protons
+    for (let i = 0; i < 24; i++) {
+      simState.lumenProtons.push({
+        x: 0.06 + Math.random() * 0.88,
+        y: 0.66 + Math.random() * 0.28,
+        vx: (Math.random() - 0.5) * 0.05,
+        vy: (Math.random() - 0.5) * 0.05
+      });
+    }
+
+    function updateStepUI(stepIdx) {
+      simState.step = stepIdx;
+      document.querySelectorAll('.step-pill').forEach(btn => {
+        const active = Number(btn.getAttribute('data-step')) === stepIdx;
+        btn.classList.toggle('bg-[var(--primary)]', active);
+        btn.classList.toggle('text-[var(--primary-foreground)]', active);
+        btn.classList.toggle('border-[var(--primary)]', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('bg-[var(--content)]', !active);
+        btn.classList.toggle('border-[var(--border)]', !active);
+      });
+      const info = simSteps[stepIdx];
+      document.getElementById('step-card').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <h3 class="text-sm font-bold text-[var(--foreground)]">${info.title}</h3>
+          <span class="text-xs font-mono text-[var(--muted-foreground)]">${stepIdx === 0 ? 'Overview' : 'Step ' + stepIdx + ' of 6'}</span>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${info.body}</p>
+      `;
+    }
+
+    document.querySelectorAll('.step-pill').forEach(btn => {
+      btn.addEventListener('click', () => updateStepUI(Number(btn.getAttribute('data-step'))));
+    });
+    document.getElementById('step-prev').addEventListener('click', () => {
+      updateStepUI((simState.step + simSteps.length - 1) % simSteps.length);
+    });
+    document.getElementById('step-next').addEventListener('click', () => {
+      updateStepUI((simState.step + 1) % simSteps.length);
+    });
+    updateStepUI(0);
+
+    const sunlightSlider = document.getElementById('sunlight-slider');
+    const sunlightReadout = document.getElementById('sunlight-readout');
+
+    function updateSunlightLabel(val) {
+      let tag = 'Sunny Day';
+      if (val === 0) tag = 'Pitch Dark';
+      else if (val < 30) tag = 'Shady / Dawn';
+      else if (val < 65) tag = 'Partly Cloudy';
+      else if (val >= 90) tag = 'Full Midday Sun';
+      sunlightReadout.textContent = `${val}% (${tag})`;
+    }
+
+    sunlightSlider.addEventListener('input', e => {
+      const v = Number(e.target.value);
+      simState.sunlight = v;
+      if (v > 0 && simState.exp === 'dark') {
+        setExperiment('normal', false);
+      } else if (v === 0 && simState.exp === 'normal') {
+        setExperiment('dark', false);
+      }
+      updateSunlightLabel(v);
+    });
+
+    function setExperiment(expKey, adjustSlider = true) {
+      simState.exp = expKey;
+      if (adjustSlider) {
+        if (expKey === 'dark') {
+          simState.savedSunlight = simState.sunlight > 0 ? simState.sunlight : 80;
+          simState.sunlight = 0;
+          sunlightSlider.value = 0;
+        } else {
+          if (simState.sunlight === 0) {
+            simState.sunlight = simState.savedSunlight || 80;
+            sunlightSlider.value = simState.sunlight;
+          }
+        }
+        updateSunlightLabel(simState.sunlight);
+      }
+      document.querySelectorAll('.exp-btn').forEach(btn => {
+        const active = btn.getAttribute('data-exp') === expKey;
+        btn.classList.toggle('bg-[var(--primary)]', active);
+        btn.classList.toggle('text-[var(--primary-foreground)]', active);
+        btn.classList.toggle('border-[var(--primary)]', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('bg-[var(--card)]', !active);
+        btn.classList.toggle('border-[var(--border)]', !active);
+      });
+      const banner = document.getElementById('exp-banner');
+      if (expKey === 'normal') {
+        banner.classList.add('hidden');
+      } else {
+        banner.classList.remove('hidden');
+        banner.innerHTML = expMessages[expKey];
+      }
+    }
+
+    document.querySelectorAll('.exp-btn').forEach(btn => {
+      btn.addEventListener('click', () => setExperiment(btn.getAttribute('data-exp'), true));
+    });
+
+    document.getElementById('sim-play-btn').addEventListener('click', () => {
+      simState.running = !simState.running;
+      document.getElementById('sim-play-icon').innerHTML = simState.running ? '&#10074;&#10074;' : '&#9654;';
+      document.getElementById('sim-play-label').textContent = simState.running ? 'Pause' : 'Play';
+    });
+
+    document.getElementById('sim-reset-btn').addEventListener('click', () => {
+      simState.sunlight = 80;
+      sunlightSlider.value = 80;
+      updateSunlightLabel(80);
+      setExperiment('normal', false);
+      simState.protonGradient = 0.78;
+      simState.electrons = [];
+      simState.photons = [];
+      simState.o2Bubbles = [];
+      simState.atpPops = [];
+      simState.nadphPops = [];
+      updateStepUI(0);
+    });
+
+    // Click on canvas proteins to jump to that step
+    simCanvas.addEventListener('click', e => {
+      const rect = simCanvas.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width;
+      if (nx < 0.27) updateStepUI(simState.step === 1 ? 2 : 1);
+      else if (nx < 0.50) updateStepUI(3);
+      else if (nx < 0.67) updateStepUI(4);
+      else if (nx < 0.78) updateStepUI(5);
+      else updateStepUI(6);
+    });
+
+    function resizeSimCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = simCanvas.getBoundingClientRect();
+      const w = Math.max(740, rect.width);
+      const h = 390;
+      if (simCanvas.width !== Math.round(w * dpr) || simCanvas.height !== Math.round(h * dpr)) {
+        simCanvas.width = Math.round(w * dpr);
+        simCanvas.height = Math.round(h * dpr);
+      }
+    }
+
+    let lastTs = performance.now();
+    let spawnAcc = { photon: 0, atp: 0, leak: 0 };
+
+    function tickSim(dt) {
+      if (!simState.running) return;
+      simState.time += dt;
+
+      const lightFrac = simState.exp === 'dark' ? 0 : simState.sunlight / 100;
+      const ps2Active = lightFrac > 0.02 && simState.exp !== 'block-ps2';
+      const psiActive = lightFrac > 0.02 && simState.exp !== 'block-ps2';
+      const hasLeak = simState.exp === 'leak';
+
+      // Electron flow rate (0..1)
+      const eFlow = ps2Active ? Math.min(1, lightFrac * 1.15) : 0;
+
+      // Update proton gradient dynamics
+      const pumpPower = eFlow * 0.24;
+      const turbineDrain = simState.protonGradient * 0.17;
+      const leakDrain = hasLeak ? simState.protonGradient * 0.62 : 0;
+      simState.protonGradient = Math.max(0.03, Math.min(1, simState.protonGradient + (pumpPower - turbineDrain - leakDrain) * dt));
+
+      // ATP Synthase spin speed depends strictly on proton gradient!
+      const spinSpeed = Math.max(0, (simState.protonGradient - 0.08) * 5.2);
+      simState.rotorAngle += spinSpeed * dt;
+
+      // Telemetry rates (friendly scaled numbers)
+      simState.rates.o2 = ps2Active ? +(eFlow * 4.2).toFixed(1) : 0;
+      simState.rates.nadph = psiActive ? +(eFlow * 8.4).toFixed(1) : 0;
+      simState.rates.atp = +(Math.max(0, (simState.protonGradient - 0.08) / 0.92) * 12.0).toFixed(1);
+
+      // Spawn photons & electrons
+      if (lightFrac > 0.02) {
+        spawnAcc.photon += dt * (0.6 + lightFrac * 2.4);
+        if (spawnAcc.photon >= 1) {
+          spawnAcc.photon -= 1;
+          // Photon hitting PSII
+          simState.photons.push({ target: 'ps2', t: 0, x0: 0.08 + Math.random() * 0.06, y0: 0.03, x1: 0.16, y1: 0.43 });
+          // Photon hitting PSI
+          simState.photons.push({ target: 'psi', t: 0, x0: 0.53 + Math.random() * 0.06, y0: 0.03, x1: 0.61, y1: 0.43 });
+        }
+      }
+
+      // Advance photons
+      for (let i = simState.photons.length - 1; i >= 0; i--) {
+        const p = simState.photons[i];
+        p.t += dt * 1.65;
+        if (p.t >= 1) {
+          if (p.target === 'ps2' && ps2Active) {
+            simState.electrons.push({ progress: 0 });
+            // Split water -> O2 bubble
+            if (Math.random() < 0.72) {
+              simState.o2Bubbles.push({ x: 0.15 + (Math.random() - 0.5) * 0.05, y: 0.67, vy: 0.11 + Math.random() * 0.04, life: 1 });
+            }
+          }
+          simState.photons.splice(i, 1);
+        }
+      }
+
+      // Advance electrons along path: PSII (0) -> ETC (0.38) -> PSI (0.75) -> NADP+ Reductase (1.0)
+      for (let i = simState.electrons.length - 1; i >= 0; i--) {
+        const e = simState.electrons[i];
+        const prev = e.progress;
+        e.progress += dt * (0.28 + lightFrac * 0.16);
+        // Trigger H+ pump at Cytochrome b6f (progress ~ 0.38)
+        if (prev < 0.38 && e.progress >= 0.38) {
+          simState.pumpedProtons.push({ x: 0.39 + (Math.random() - 0.5) * 0.02, y: 0.24, t: 0 });
+        }
+        if (e.progress >= 1) {
+          if (psiActive) {
+            simState.nadphPops.push({ x: 0.72 + (Math.random() - 0.5) * 0.03, y: 0.30, life: 1 });
+          }
+          simState.electrons.splice(i, 1);
+        }
+      }
+
+      // Advance pumped protons (stroma -> lumen)
+      for (let i = simState.pumpedProtons.length - 1; i >= 0; i--) {
+        const hp = simState.pumpedProtons[i];
+        hp.t += dt * 1.1;
+        hp.y = 0.24 + hp.t * 0.45;
+        if (hp.t >= 1) simState.pumpedProtons.splice(i, 1);
+      }
+
+      // Advance O2 bubbles floating up
+      for (let i = simState.o2Bubbles.length - 1; i >= 0; i--) {
+        const b = simState.o2Bubbles[i];
+        b.y -= b.vy * dt;
+        b.x += Math.sin(simState.time * 4 + i) * 0.008 * dt;
+        b.life -= dt * 0.28;
+        if (b.life <= 0 || b.y < 0.06) simState.o2Bubbles.splice(i, 1);
+      }
+
+      // Spawn ATP pops proportional to spinSpeed
+      if (spinSpeed > 0.35) {
+        spawnAcc.atp += dt * (spinSpeed * 0.55);
+        if (spawnAcc.atp >= 1) {
+          spawnAcc.atp -= 1;
+          simState.atpPops.push({ x: 0.87 + (Math.random() - 0.5) * 0.04, y: 0.26, life: 1, protonT: 0 });
+        }
+      }
+
+      for (let i = simState.atpPops.length - 1; i >= 0; i--) {
+        const a = simState.atpPops[i];
+        a.y -= dt * 0.08;
+        a.life -= dt * 0.55;
+        if (a.life <= 0) simState.atpPops.splice(i, 1);
+      }
+
+      for (let i = simState.nadphPops.length - 1; i >= 0; i--) {
+        const n = simState.nadphPops[i];
+        n.y -= dt * 0.08;
+        n.life -= dt * 0.55;
+        if (n.life <= 0) simState.nadphPops.splice(i, 1);
+      }
+
+      // Leak protons if membrane hole experiment is active
+      if (hasLeak && simState.protonGradient > 0.06) {
+        spawnAcc.leak += dt * 5.0;
+        if (spawnAcc.leak >= 1) {
+          spawnAcc.leak -= 1;
+          simState.leakedProtons.push({ x: 0.50 + (Math.random() - 0.5) * 0.025, y: 0.68, life: 1 });
+        }
+      }
+      for (let i = simState.leakedProtons.length - 1; i >= 0; i--) {
+        const lp = simState.leakedProtons[i];
+        lp.y -= dt * 0.42;
+        lp.life -= dt * 0.9;
+        if (lp.life <= 0) simState.leakedProtons.splice(i, 1);
+      }
+
+      // Ambient lumen protons drifting
+      simState.lumenProtons.forEach(lp => {
+        lp.x += lp.vx * dt;
+        lp.y += lp.vy * dt;
+        if (lp.x < 0.04 || lp.x > 0.96) lp.vx *= -1;
+        if (lp.y < 0.65 || lp.y > 0.95) lp.vy *= -1;
+      });
+    }
+
+    function getElectronXY(progress, w, h) {
+      // Smooth path through PSII -> PQ -> Cyt b6f -> PC -> PSI -> Fd -> NADP+ Reductase
+      const pts = [
+        { p: 0.00, x: 0.16, y: 0.55 }, // bottom of PSII
+        { p: 0.12, x: 0.16, y: 0.40 }, // excited top of PSII
+        { p: 0.26, x: 0.28, y: 0.48 }, // Plastoquinone (PQ)
+        { p: 0.38, x: 0.39, y: 0.50 }, // Cytochrome b6f
+        { p: 0.56, x: 0.50, y: 0.58 }, // Plastocyanin (PC) in lumen side
+        { p: 0.70, x: 0.61, y: 0.55 }, // bottom of PSI
+        { p: 0.82, x: 0.61, y: 0.40 }, // excited top of PSI
+        { p: 1.00, x: 0.72, y: 0.37 }  // NADP+ Reductase
+      ];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], b = pts[i + 1];
+        if (progress >= a.p && progress <= b.p) {
+          const f = (progress - a.p) / (b.p - a.p);
+          return { x: (a.x + (b.x - a.x) * f) * w, y: (a.y + (b.y - a.y) * f) * h };
+        }
+      }
+      return { x: 0.72 * w, y: 0.37 * h };
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      if (typeof ctx.roundRect === 'function') {
+        ctx.roundRect(x, y, w, h, r);
+      } else {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+      }
+      ctx.closePath();
+    }
+
+    function drawSimCanvas() {
+      resizeSimCanvas();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = simCanvas.width / dpr;
+      const h = simCanvas.height / dpr;
+      const c = getThemeColors();
+
+      simCtx.save();
+      simCtx.scale(dpr, dpr);
+      simCtx.clearRect(0, 0, w, h);
+
+      const memTop = h * 0.43;
+      const memBot = h * 0.60;
+
+      // 1. Background zones: Stroma (top) and Thylakoid Lumen (bottom)
+      simCtx.fillStyle = c.isLight ? '#f0fdf4' : '#0f1f26';
+      simCtx.fillRect(0, 0, w, memTop);
+
+      // Lumen tint deepens slightly with proton concentration!
+      const lumenAlpha = 0.10 + simState.protonGradient * 0.20;
+      simCtx.fillStyle = c.isLight ? `rgba(14, 165, 233, ${lumenAlpha})` : `rgba(14, 165, 233, ${lumenAlpha + 0.05})`;
+      simCtx.fillRect(0, memBot, w, h - memBot);
+
+      // Zone Labels (minimum 12px!)
+      simCtx.font = 'bold 12px system-ui, -apple-system, sans-serif';
+      simCtx.fillStyle = c.muted;
+      simCtx.textAlign = 'left';
+      simCtx.fillText('STROMA (Outside Thylakoid — Lower H⁺, pH ~7.9)', 14, 22);
+      simCtx.fillText('THYLAKOID LUMEN (Inside Thylakoid — Crowded H⁺, Acidic)', 14, h - 12);
+
+      // 2. Phospholipid Bilayer Membrane
+      const headR = 5;
+      simCtx.fillStyle = c.isLight ? 'rgba(217, 119, 6, 0.16)' : 'rgba(245, 158, 11, 0.15)';
+      simCtx.fillRect(0, memTop, w, memBot - memTop);
+
+      const holeX = w * 0.50;
+      const hasLeak = simState.exp === 'leak';
+
+      for (let x = 6; x < w; x += 12) {
+        if (hasLeak && Math.abs(x - holeX) < 18) continue;
+        // Tails
+        simCtx.strokeStyle = c.isLight ? 'rgba(180, 83, 9, 0.35)' : 'rgba(251, 191, 36, 0.32)';
+        simCtx.lineWidth = 1.5;
+        simCtx.beginPath();
+        simCtx.moveTo(x - 2, memTop + headR);
+        simCtx.lineTo(x - 2, (memTop + memBot) / 2 - 2);
+        simCtx.moveTo(x + 2, memTop + headR);
+        simCtx.lineTo(x + 2, (memTop + memBot) / 2 - 2);
+        simCtx.moveTo(x - 2, memBot - headR);
+        simCtx.lineTo(x - 2, (memTop + memBot) / 2 + 2);
+        simCtx.moveTo(x + 2, memBot - headR);
+        simCtx.lineTo(x + 2, (memTop + memBot) / 2 + 2);
+        simCtx.stroke();
+
+        // Phosphate heads
+        simCtx.fillStyle = c.isLight ? '#d97706' : '#f59e0b';
+        simCtx.beginPath();
+        simCtx.arc(x, memTop + headR, headR - 0.5, 0, Math.PI * 2);
+        simCtx.arc(x, memBot - headR, headR - 0.5, 0, Math.PI * 2);
+        simCtx.fill();
+      }
+
+      // Draw hole indicator if leak experiment is active
+      if (hasLeak) {
+        simCtx.strokeStyle = c.error;
+        simCtx.lineWidth = 2;
+        simCtx.setLineDash([4, 3]);
+        simCtx.strokeRect(holeX - 18, memTop - 4, 36, memBot - memTop + 8);
+        simCtx.setLineDash([]);
+        simCtx.font = 'bold 12px system-ui, sans-serif';
+        simCtx.fillStyle = c.error;
+        simCtx.textAlign = 'center';
+        simCtx.fillText('LEAK!', holeX, memTop - 10);
+      }
+
+      // 3. Ambient Lumen H+ Protons (number visible scales with protonGradient!)
+      const visibleCount = Math.max(3, Math.round(simState.protonGradient * simState.lumenProtons.length));
+      for (let i = 0; i < visibleCount; i++) {
+        const lp = simState.lumenProtons[i];
+        const px = lp.x * w;
+        const py = lp.y * h;
+        simCtx.fillStyle = c.c3;
+        simCtx.beginPath();
+        simCtx.arc(px, py, 9, 0, Math.PI * 2);
+        simCtx.fill();
+        simCtx.fillStyle = '#0f172a';
+        simCtx.font = 'bold 12px system-ui, sans-serif';
+        simCtx.textAlign = 'center';
+        simCtx.textBaseline = 'middle';
+        simCtx.fillText('H⁺', px, py + 0.5);
+      }
+      simCtx.textBaseline = 'alphabetic';
+
+      // 4. Spotlight Ring when a step (1-6) is active
+      const activeStep = simSteps[simState.step];
+      if (activeStep && activeStep.focusX !== null) {
+        const fx = activeStep.focusX * w;
+        const fy = h * 0.51;
+        simCtx.save();
+        simCtx.strokeStyle = c.primary;
+        simCtx.lineWidth = 3;
+        simCtx.setLineDash([7, 5]);
+        simCtx.beginPath();
+        simCtx.ellipse(fx, fy, 66, 98, 0, 0, Math.PI * 2);
+        simCtx.stroke();
+        simCtx.restore();
+      }
+
+      // 5. Dashed Electron Path Guide
+      simCtx.save();
+      simCtx.strokeStyle = c.isLight ? 'rgba(217, 119, 6, 0.35)' : 'rgba(250, 204, 21, 0.32)';
+      simCtx.lineWidth = 2;
+      simCtx.setLineDash([5, 5]);
+      simCtx.beginPath();
+      for (let s = 0; s <= 40; s++) {
+        const pt = getElectronXY(s / 40, w, h);
+        if (s === 0) simCtx.moveTo(pt.x, pt.y);
+        else simCtx.lineTo(pt.x, pt.y);
+      }
+      simCtx.stroke();
+      simCtx.restore();
+
+      // 6. PROTEIN COMPLEXES
+      // (A) Photosystem II (PSII)
+      const ps2X = w * 0.16;
+      drawRoundedRect(simCtx, ps2X - 42, memTop - 16, 84, memBot - memTop + 32, 22);
+      simCtx.fillStyle = simState.exp === 'block-ps2' ? '#64748b' : '#16a34a';
+      simCtx.fill();
+      simCtx.strokeStyle = c.isLight ? '#14532d' : '#86efac';
+      simCtx.lineWidth = 2;
+      simCtx.stroke();
+      simCtx.fillStyle = '#ffffff';
+      simCtx.font = 'bold 13px system-ui, sans-serif';
+      simCtx.textAlign = 'center';
+      simCtx.fillText('PSII', ps2X, (memTop + memBot) / 2 - 2);
+      simCtx.font = '12px system-ui, sans-serif';
+      simCtx.fillText('(P680)', ps2X, (memTop + memBot) / 2 + 14);
+
+      if (simState.exp === 'block-ps2') {
+        simCtx.fillStyle = c.error;
+        simCtx.font = 'bold 12px system-ui, sans-serif';
+        simCtx.fillText('BLOCKED', ps2X, memTop - 24);
+      }
+
+      // Water splitting label under PSII
+      simCtx.fillStyle = c.fg;
+      simCtx.font = 'bold 12px system-ui, sans-serif';
+      simCtx.fillText('H₂O → O₂ + H⁺ + e⁻', ps2X, memBot + 34);
+
+      // (B) Cytochrome b6f (ETC Proton Pump)
+      const etcX = w * 0.39;
+      drawRoundedRect(simCtx, etcX - 34, memTop - 10, 68, memBot - memTop + 20, 16);
+      simCtx.fillStyle = '#6366f1';
+      simCtx.fill();
+      simCtx.strokeStyle = c.isLight ? '#312e81' : '#c7d2fe';
+      simCtx.lineWidth = 2;
+      simCtx.stroke();
+      simCtx.fillStyle = '#ffffff';
+      simCtx.font = 'bold 12px system-ui, sans-serif';
+      simCtx.fillText('ETC Pump', etcX, (memTop + memBot) / 2 - 1);
+      simCtx.font = '12px system-ui, sans-serif';
+      simCtx.fillText('(Cyt b₆f)', etcX, (memTop + memBot) / 2 + 14);
+
+      // Pump arrow
+      simCtx.strokeStyle = c.c3;
+      simCtx.lineWidth = 2.5;
+      simCtx.beginPath();
+      simCtx.moveTo(etcX, memTop - 32);
+      simCtx.lineTo(etcX, memBot + 24);
+      simCtx.stroke();
+      simCtx.fillStyle = c.c3;
+      simCtx.beginPath();
+      simCtx.moveTo(etcX, memBot + 28);
+      simCtx.lineTo(etcX - 5, memBot + 18);
+      simCtx.lineTo(etcX + 5, memBot + 18);
+      simCtx.closePath();
+      simCtx.fill();
+      simCtx.font = 'bold 12px system-ui, sans-serif';
+      simCtx.fillStyle = c.fg;
+      simCtx.fillText('Pumps H⁺ in', etcX, memTop - 38);
+
+      // (C) Photosystem I (PSI)
+      const psiX = w * 0.61;
+      drawRoundedRect(simCtx, psiX - 40, memTop - 16, 80, memBot - memTop + 32, 22);
+      simCtx.fillStyle = '#0d9488';
+      simCtx.fill();
+      simCtx.strokeStyle = c.isLight ? '#134e4a' : '#99f6e4';
+      simCtx.lineWidth = 2;
+      simCtx.stroke();
+      simCtx.fillStyle = '#ffffff';
+      simCtx.font = 'bold 13px system-ui, sans-serif';
+      simCtx.fillText('PSI', psiX, (memTop + memBot) / 2 - 2);
+      simCtx.font = '12px system-ui, sans-serif';
+      simCtx.fillText('(P700)', psiX, (memTop + memBot) / 2 + 14);
+
+      // (D) NADP+ Reductase
+      const redX = w * 0.72;
+      drawRoundedRect(simCtx, redX - 30, memTop - 28, 60, 34, 12);
+      simCtx.fillStyle = '#8b5cf6';
+      simCtx.fill();
+      simCtx.strokeStyle = c.isLight ? '#4c1d95' : '#ddd6fe';
+      simCtx.lineWidth = 1.5;
+      simCtx.stroke();
+      simCtx.fillStyle = '#ffffff';
+      simCtx.font = 'bold 12px system-ui, sans-serif';
+      simCtx.fillText('NADP⁺', redX, memTop - 12);
+      simCtx.fillText('Red.', redX, memTop + 1);
+
+      // (E) ATP Synthase (Spinning Rotary Turbine!)
+      const atpX = w * 0.87;
+      // Channel base inside membrane
+      drawRoundedRect(simCtx, atpX - 24, memTop - 6, 48, memBot - memTop + 14, 10);
+      simCtx.fillStyle = '#0284c7';
+      simCtx.fill();
+      simCtx.strokeStyle = c.isLight ? '#0c4a6e' : '#bae6fd';
+      simCtx.lineWidth = 2;
+      simCtx.stroke();
+
+      // Stalk connecting rotor to catalytic head (protrudes UP into stroma)
+      simCtx.fillStyle = '#f59e0b';
+      simCtx.fillRect(atpX - 6, memTop - 36, 12, 32);
+
+      // Spinning Catalytic Head (6 rotating amber lobes!)
+      const headY = memTop - 52;
+      simCtx.save();
+      simCtx.translate(atpX, headY);
+      simCtx.rotate(simState.rotorAngle);
+      for (let k = 0; k < 6; k++) {
+        const ang = (k / 6) * Math.PI * 2;
+        simCtx.fillStyle = k % 2 === 0 ? '#f59e0b' : '#fbbf24';
+        simCtx.beginPath();
+        simCtx.arc(Math.cos(ang) * 14, Math.sin(ang) * 14, 11, 0, Math.PI * 2);
+        simCtx.fill();
+        simCtx.strokeStyle = '#92400e';
+        simCtx.lineWidth = 1.2;
+        simCtx.stroke();
+      }
+      simCtx.fillStyle = '#78350f';
+      simCtx.beginPath();
+      simCtx.arc(0, 0, 7, 0, Math.PI * 2);
+      simCtx.fill();
+      simCtx.restore();
+
+      // H+ flowing UP arrow through ATP Synthase
+      if (simState.protonGradient > 0.10) {
+        const flowPhase = (simState.time * 1.4) % 1;
+        const hy = (memBot + 24) - flowPhase * (memBot - memTop + 34);
+        simCtx.fillStyle = c.c3;
+        simCtx.beginPath();
+        simCtx.arc(atpX, hy, 8.5, 0, Math.PI * 2);
+        simCtx.fill();
+        simCtx.fillStyle = '#0f172a';
+        simCtx.font = 'bold 12px system-ui, sans-serif';
+        simCtx.textAlign = 'center';
+        simCtx.textBaseline = 'middle';
+        simCtx.fillText('H⁺', atpX, hy + 0.5);
+        simCtx.textBaseline = 'alphabetic';
+      }
+
+      simCtx.fillStyle = c.fg;
+      simCtx.font = 'bold 12px system-ui, sans-serif';
+      simCtx.textAlign = 'center';
+      simCtx.fillText('ATP Synthase', atpX, memBot + 34);
+      simCtx.font = '12px system-ui, sans-serif';
+      simCtx.fillStyle = c.muted;
+      simCtx.fillText('ADP + Pᵢ → ATP', atpX, headY - 32);
+
+      // 7. Draw Active Particles
+      // Photons (golden wavy beams)
+      simState.photons.forEach(p => {
+        const px = (p.x0 + (p.x1 - p.x0) * p.t) * w;
+        const py = (p.y0 + (p.y1 - p.y0) * p.t) * h;
+        simCtx.fillStyle = '#facc15';
+        simCtx.beginPath();
+        simCtx.arc(px, py, 6, 0, Math.PI * 2);
+        simCtx.fill();
+        simCtx.strokeStyle = 'rgba(250, 204, 21, 0.7)';
+        simCtx.lineWidth = 2;
+        simCtx.beginPath();
+        simCtx.moveTo(px - 10, py - 14);
+        simCtx.lineTo(px, py);
+        simCtx.stroke();
+      });
+
+      // Electrons (glowing gold/amber orbs)
+      simState.electrons.forEach(e => {
+        const pt = getElectronXY(e.progress, w, h);
+        simCtx.fillStyle = '#fef08a';
+        simCtx.beginPath();
+        simCtx.arc(pt.x, pt.y, 8, 0, Math.PI * 2);
+        simCtx.fill();
+        simCtx.strokeStyle = '#ca8a04';
+        simCtx.lineWidth = 2;
+        simCtx.stroke();
+        simCtx.fillStyle = '#713f12';
+        simCtx.font = 'bold 12px system-ui, sans-serif';
+        simCtx.textAlign = 'center';
+        simCtx.textBaseline = 'middle';
+        simCtx.fillText('e⁻', pt.x, pt.y + 0.5);
+        simCtx.textBaseline = 'alphabetic';
+      });
+
+      // Pumped H+ ions moving down Cytochrome b6f
+      simState.pumpedProtons.forEach(hp => {
+        const px = hp.x * w, py = hp.y * h;
+        simCtx.fillStyle = '#38bdf8';
+        simCtx.beginPath();
+        simCtx.arc(px, py, 8.5, 0, Math.PI * 2);
+        simCtx.fill();
+        simCtx.fillStyle = '#0f172a';
+        simCtx.font = 'bold 12px system-ui, sans-serif';
+        simCtx.textAlign = 'center';
+        simCtx.textBaseline = 'middle';
+        simCtx.fillText('H⁺', px, py + 0.5);
+        simCtx.textBaseline = 'alphabetic';
+      });
+
+      // Leaked H+ ions escaping up through membrane hole
+      simState.leakedProtons.forEach(lp => {
+        const px = lp.x * w, py = lp.y * h;
+        simCtx.save();
+        simCtx.globalAlpha = Math.max(0, lp.life);
+        simCtx.fillStyle = c.error;
+        simCtx.beginPath();
+        simCtx.arc(px, py, 8.5, 0, Math.PI * 2);
+        simCtx.fill();
+        simCtx.fillStyle = '#ffffff';
+        simCtx.font = 'bold 12px system-ui, sans-serif';
+        simCtx.textAlign = 'center';
+        simCtx.textBaseline = 'middle';
+        simCtx.fillText('H⁺', px, py + 0.5);
+        simCtx.restore();
+      });
+
+      // O2 Bubbles floating up
+      simState.o2Bubbles.forEach(b => {
+        simCtx.save();
+        simCtx.globalAlpha = Math.max(0, b.life);
+        const bx = b.x * w, by = b.y * h;
+        simCtx.fillStyle = c.isLight ? '#e0f2fe' : '#0284c7';
+        simCtx.strokeStyle = '#38bdf8';
+        simCtx.lineWidth = 1.5;
+        simCtx.beginPath();
+        simCtx.arc(bx, by, 12, 0, Math.PI * 2);
+        simCtx.fill();
+        simCtx.stroke();
+        simCtx.fillStyle = c.isLight ? '#0369a1' : '#ffffff';
+        simCtx.font = 'bold 12px system-ui, sans-serif';
+        simCtx.textAlign = 'center';
+        simCtx.textBaseline = 'middle';
+        simCtx.fillText('O₂', bx, by + 0.5);
+        simCtx.restore();
+      });
+
+      // NADPH badges floating up
+      simState.nadphPops.forEach(n => {
+        simCtx.save();
+        simCtx.globalAlpha = Math.max(0, n.life);
+        const nx = n.x * w, ny = n.y * h;
+        drawRoundedRect(simCtx, nx - 28, ny - 11, 56, 22, 8);
+        simCtx.fillStyle = '#7c3aed';
+        simCtx.fill();
+        simCtx.fillStyle = '#ffffff';
+        simCtx.font = 'bold 12px system-ui, sans-serif';
+        simCtx.textAlign = 'center';
+        simCtx.textBaseline = 'middle';
+        simCtx.fillText('NADPH', nx, ny + 0.5);
+        simCtx.restore();
+      });
+
+      // ATP starburst badges popping out of ATP Synthase
+      simState.atpPops.forEach(a => {
+        simCtx.save();
+        simCtx.globalAlpha = Math.max(0, a.life);
+        const ax = a.x * w, ay = a.y * h;
+        drawRoundedRect(simCtx, ax - 22, ay - 11, 44, 22, 8);
+        simCtx.fillStyle = '#f59e0b';
+        simCtx.fill();
+        simCtx.fillStyle = '#0f172a';
+        simCtx.font = 'bold 12px system-ui, sans-serif';
+        simCtx.textAlign = 'center';
+        simCtx.textBaseline = 'middle';
+        simCtx.fillText('ATP!', ax, ay + 0.5);
+        simCtx.restore();
+      });
+
+      simCtx.restore();
+
+      // Update Telemetry DOM smoothly
+      const lumenPh = (7.2 - simState.protonGradient * 2.1).toFixed(1);
+      const stromaPh = (7.2 + simState.protonGradient * 0.8).toFixed(1);
+      document.getElementById('stat-o2').textContent = `${simState.rates.o2} /s`;
+      document.getElementById('bar-o2').style.width = `${Math.min(100, (simState.rates.o2 / 4.2) * 100)}%`;
+
+      document.getElementById('stat-ph').textContent = `pH ${lumenPh} vs ${stromaPh}`;
+      document.getElementById('bar-ph').style.width = `${Math.round(simState.protonGradient * 100)}%`;
+
+      document.getElementById('stat-nadph').textContent = `${simState.rates.nadph} /s`;
+      document.getElementById('bar-nadph').style.width = `${Math.min(100, (simState.rates.nadph / 8.4) * 100)}%`;
+
+      document.getElementById('stat-atp').textContent = `${simState.rates.atp} /s`;
+      document.getElementById('bar-atp').style.width = `${Math.min(100, (simState.rates.atp / 12.0) * 100)}%`;
+    }
+
+    function simLoop(ts) {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+      tickSim(dt);
+      drawSimCanvas();
+      requestAnimationFrame(simLoop);
+    }
+    requestAnimationFrame(simLoop);
+
+    /* =====================================================================
+       SECTION 4: INTERACTIVE BIOLOGY GRAPHS (4 GRAPHS, ALL THEME-AWARE SVG)
+       ===================================================================== */
+    function switchGraphTab(key) {
+      document.querySelectorAll('.graph-tab').forEach(btn => {
+        const active = btn.getAttribute('data-graph') === key;
+        btn.classList.toggle('bg-[var(--primary)]', active);
+        btn.classList.toggle('text-[var(--primary-foreground)]', active);
+        btn.classList.toggle('border-[var(--primary)]', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('bg-[var(--content)]', !active);
+        btn.classList.toggle('border-[var(--border)]', !active);
+      });
+      document.querySelectorAll('.graph-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`graph-panel-${key}`).classList.remove('hidden');
+      renderAllGraphs();
+    }
+    document.querySelectorAll('.graph-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchGraphTab(btn.getAttribute('data-graph')));
+    });
+
+    /* --- GRAPH 1: Z-SCHEME (ELECTRON ENERGY ROLLERCOASTER) --- */
+    const zNodes = [
+      { id: 0, x: 88,  y: 238, label: 'H₂O', short: 'Water Splits', energy: 'Very Low', colorKey: 'c3',
+        desc: 'Electrons start out tightly held in water (H₂O) at a very low energy level. Photosystem II splits H₂O, releasing O₂ gas and handing these low-energy electrons to chlorophyll P680.' },
+      { id: 1, x: 165, y: 226, label: 'PSII', short: 'PSII Ground State (P680)', energy: 'Low', colorKey: 'c2',
+        desc: 'Inside Photosystem II, electrons sit inside chlorophyll P680 waiting for a photon of sunlight to strike.' },
+      { id: 2, x: 185, y: 62,  label: 'PSII*', short: 'PSII Excited! (Light Boost #1)', energy: 'HIGH!', colorKey: 'c1',
+        desc: 'BAM! A photon of red or blue light strikes PSII and launches the electron straight up to a high energy level — like a rollercoaster getting pulled to the top of its first giant hill!' },
+      { id: 3, x: 325, y: 144, label: 'ETC', short: 'Electron Transport Chain (H⁺ Pump)', energy: 'Dropping → Pumping!', colorKey: 'c4',
+        desc: 'As the electron rolls downhill through the ETC (Cytochrome b₆f), it releases energy. That exact released energy pumps H⁺ protons into the lumen — charging the proton battery that spins ATP Synthase!' },
+      { id: 4, x: 435, y: 196, label: 'PSI', short: 'PSI Ground State (P700)', energy: 'Low Again', colorKey: 'c6',
+        desc: 'The electron arrives at Photosystem I tired and low on energy — too low to make NADPH on its own. It needs a second sunlight boost!' },
+      { id: 5, x: 455, y: 46,  label: 'PSI*', short: 'PSI Excited! (Light Boost #2)', energy: 'SUPER HIGH!', colorKey: 'c1',
+        desc: 'WHOOSH! A second photon hits Photosystem I (P700), launching the electron even higher than before! Now it has plenty of energy to load onto NADP⁺.' },
+      { id: 6, x: 600, y: 92,  label: 'NADPH', short: 'Loaded into NADPH!', energy: 'Stored High Energy', colorKey: 'c4',
+        desc: 'NADP⁺ Reductase captures the supercharged electron (plus an H⁺) to create NADPH — storing solar energy safely so the Calvin Cycle can use it to build glucose!' }
+    ];
+    let activeZNode = 2;
+
+    function renderZScheme() {
+      const svg = document.getElementById('zscheme-svg');
+      const c = getThemeColors();
+      const showAtp = document.getElementById('z-show-atp').checked;
+
+      let html = `
+        <!-- Axes -->
+        <line x1="56" y1="24" x2="56" y2="275" stroke="${c.border}" stroke-width="2" />
+        <line x1="56" y1="275" x2="655" y2="275" stroke="${c.border}" stroke-width="2" />
+        <!-- Axis Labels (min 12px) -->
+        <text x="18" y="155" fill="${c.muted}" font-size="12" font-weight="600" transform="rotate(-90 18 155)" text-anchor="middle">Electron Energy Level &rarr;</text>
+        <text x="355" y="305" fill="${c.muted}" font-size="12" font-weight="600" text-anchor="middle">Journey Through the Light-Dependent Reactions &rarr;</text>
+        <!-- Horizontal grid lines -->
+        <line x1="56" y1="70" x2="655" y2="70" stroke="${c.border}" stroke-dasharray="4 4" opacity="0.5" />
+        <line x1="56" y1="165" x2="655" y2="165" stroke="${c.border}" stroke-dasharray="4 4" opacity="0.5" />
+        <text x="48" y="74" fill="${c.muted}" font-size="12" text-anchor="end">High</text>
+        <text x="48" y="262" fill="${c.muted}" font-size="12" text-anchor="end">Low</text>
+      `;
+
+      // Highlight ETC downhill energy release -> ATP Synthase
+      if (showAtp) {
+        html += `
+          <polygon points="185,62 435,196 435,275 185,275" fill="${c.c1}" opacity="0.10" />
+          <rect x="218" y="198" width="150" height="44" rx="8" fill="${c.card}" stroke="${c.c1}" stroke-width="1.5" />
+          <text x="293" y="216" fill="${c.fg}" font-size="12" font-weight="700" text-anchor="middle">Energy pumps H⁺!</text>
+          <text x="293" y="232" fill="${c.c1}" font-size="12" font-weight="600" text-anchor="middle">Fuels ATP Synthase</text>
+        `;
+      }
+
+      // Connect path segments
+      for (let i = 0; i < zNodes.length - 1; i++) {
+        const a = zNodes[i], b = zNodes[i + 1];
+        const isBoost = (i === 1 || i === 4);
+        html += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${isBoost ? c.c1 : c.primary}" stroke-width="${isBoost ? 4 : 3}" stroke-linecap="round" />`;
+      }
+
+      // Photon labels on the two vertical boosts
+      html += `
+        <text x="115" y="148" fill="${c.c1}" font-size="12" font-weight="700">☀ Light #1</text>
+        <text x="382" y="116" fill="${c.c1}" font-size="12" font-weight="700">☀ Light #2</text>
+      `;
+
+      // Interactive Nodes
+      zNodes.forEach(n => {
+        const isSel = n.id === activeZNode;
+        const fill = c[n.colorKey] || c.primary;
+        const ly = n.y < 90 ? n.y - 16 : n.y + 24;
+        html += `
+          <g class="cursor-pointer" data-znode="${n.id}">
+            ${isSel ? `<circle cx="${n.x}" cy="${n.y}" r="16" fill="${fill}" opacity="0.25" />` : ''}
+            <circle cx="${n.x}" cy="${n.y}" r="${isSel ? 10 : 8}" fill="${fill}" stroke="${c.card}" stroke-width="2.5" />
+            <text x="${n.x}" y="${ly}" fill="${c.fg}" font-size="12" font-weight="${isSel ? 700 : 600}" text-anchor="middle">${n.label}</text>
+          </g>
+        `;
+      });
+
+      svg.innerHTML = html;
+      svg.querySelectorAll('[data-znode]').forEach(g => {
+        g.addEventListener('click', () => {
+          activeZNode = Number(g.getAttribute('data-znode'));
+          renderZScheme();
+        });
+      });
+
+      const node = zNodes[activeZNode];
+      document.getElementById('zscheme-info').innerHTML = `
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[var(--card)] border border-[var(--border)]">Stage ${node.id + 1} of 7</span>
+            <span class="text-xs font-semibold text-[var(--primary)]">Energy: ${node.energy}</span>
+          </div>
+          <h3 class="text-base font-bold">${node.short}</h3>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${node.desc}</p>
+        </div>
+        <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-3 text-xs text-[var(--muted-foreground)]">
+          <strong class="text-[var(--foreground)]">Why is it called the "Z-Scheme"?</strong> Tilt your head sideways! The jump at PSII, slide down the ETC, and second jump at PSI trace out a giant sideways letter <strong>Z</strong> (or an <strong>N</strong>)!
+        </div>
+      `;
+    }
+    document.getElementById('z-show-atp').addEventListener('change', renderZScheme);
+
+    /* --- GRAPH 2: LIGHT INTENSITY VS RATE OF PHOTOSYNTHESIS --- */
+    let lcState = { light: 45, co2: 'normal' };
+
+    function calcPhotoRate(light, co2Mode) {
+      const maxRate = co2Mode === 'normal' ? 92 : 52;
+      const km = co2Mode === 'normal' ? 24 : 15;
+      return (maxRate * light) / (km + light);
+    }
+
+    function renderLightCurve() {
+      const svg = document.getElementById('lightcurve-svg');
+      const c = getThemeColors();
+      const padL = 62, padR = 24, padT = 28, padB = 48;
+      const plotW = 660 - padL - padR;
+      const plotH = 300 - padT - padB;
+
+      const xOf = l => padL + (l / 100) * plotW;
+      const yOf = r => padT + plotH - (r / 100) * plotH;
+
+      // Build curves for normal and low CO2
+      const buildPath = mode => {
+        let d = '';
+        for (let l = 0; l <= 100; l += 2) {
+          const x = xOf(l), y = yOf(calcPhotoRate(l, mode));
+          d += (l === 0 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+        }
+        return d;
+      };
+
+      const curRate = calcPhotoRate(lcState.light, lcState.co2);
+      const cx = xOf(lcState.light), cy = yOf(curRate);
+      const isPlateau = lcState.light >= (lcState.co2 === 'normal' ? 62 : 42);
+
+      let html = `
+        <!-- Shaded saturation zone -->
+        <rect x="${xOf(lcState.co2 === 'normal' ? 62 : 42)}" y="${padT}" width="${xOf(100) - xOf(lcState.co2 === 'normal' ? 62 : 42)}" height="${plotH}" fill="${c.warning}" opacity="0.09" />
+        <text x="${xOf(82)}" y="${padT + 18}" fill="${c.warning}" font-size="12" font-weight="700" text-anchor="middle">Saturation Plateau</text>
+        <!-- Grid lines -->
+        ${[0, 25, 50, 75, 100].map(v => `
+          <line x1="${padL}" y1="${yOf(v)}" x2="${padL + plotW}" y2="${yOf(v)}" stroke="${c.border}" stroke-dasharray="4 4" opacity="0.45" />
+          <text x="${padL - 8}" y="${yOf(v) + 4}" fill="${c.muted}" font-size="12" text-anchor="end">${v}%</text>
+        `).join('')}
+        ${[0, 25, 50, 75, 100].map(v => `
+          <text x="${xOf(v)}" y="${padT + plotH + 18}" fill="${c.muted}" font-size="12" text-anchor="middle">${v}%</text>
+        `).join('')}
+        <!-- Axes -->
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="${c.border}" stroke-width="2" />
+        <line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="${c.border}" stroke-width="2" />
+        <text x="18" y="${padT + plotH / 2}" fill="${c.muted}" font-size="12" font-weight="600" transform="rotate(-90 18 ${padT + plotH / 2})" text-anchor="middle">ATP &amp; O₂ Production Rate</text>
+        <text x="${padL + plotW / 2}" y="290" fill="${c.muted}" font-size="12" font-weight="600" text-anchor="middle">Sunlight Intensity &rarr;</text>
+        <!-- Reference curve (faded) -->
+        <path d="${buildPath(lcState.co2 === 'normal' ? 'low' : 'normal')}" fill="none" stroke="${c.muted}" stroke-width="2" stroke-dasharray="6 5" opacity="0.45" />
+        <!-- Active curve -->
+        <path d="${buildPath(lcState.co2)}" fill="none" stroke="${c.c2}" stroke-width="3.5" stroke-linecap="round" />
+        <!-- Guide lines to current dot -->
+        <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${padT + plotH}" stroke="${c.primary}" stroke-dasharray="4 3" />
+        <line x1="${padL}" y1="${cy}" x2="${cx}" y2="${cy}" stroke="${c.primary}" stroke-dasharray="4 3" />
+        <!-- Live point -->
+        <circle cx="${cx}" cy="${cy}" r="12" fill="${c.primary}" opacity="0.22" />
+        <circle cx="${cx}" cy="${cy}" r="7" fill="${c.primary}" stroke="${c.card}" stroke-width="2.5" />
+        <rect x="${Math.min(cx + 10, 520)}" y="${Math.max(cy - 30, padT + 4)}" width="112" height="24" rx="6" fill="${c.card}" stroke="${c.primary}" />
+        <text x="${Math.min(cx + 66, 576)}" y="${Math.max(cy - 14, padT + 20)}" fill="${c.fg}" font-size="12" font-weight="700" text-anchor="middle">Rate: ${Math.round(curRate)}%</text>
+      `;
+      svg.innerHTML = html;
+
+      document.getElementById('lc-val').textContent = `${lcState.light}%`;
+      const badge = document.getElementById('lc-zone-badge');
+      badge.textContent = lcState.light === 0 ? 'Dark (0% Output)' : isPlateau ? 'Saturation Plateau (Maxed Out!)' : 'Light-Limited Zone';
+      badge.className = `px-2.5 py-1 rounded-full text-xs font-semibold ${isPlateau ? 'bg-[var(--warning)]/20 text-[var(--warning)]' : 'bg-[var(--success)]/15 text-[var(--success)]'}`;
+
+      document.getElementById('lc-info').innerHTML = `
+        <h3 class="text-sm font-bold">${lcState.light === 0 ? 'Zero Light = Machines Off' : isPlateau ? 'Why Does the Graph Flatten Out?' : 'More Sunlight = Faster Electron Flow!'}</h3>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+          ${lcState.light === 0
+            ? 'In the dark, no photons reach PSII or PSI, so oxygen release and ATP production drop to 0%.'
+            : isPlateau
+              ? `At <strong>${lcState.light}%</strong> sunlight, PSII, PSI, and ATP Synthase are already working as fast as they can (or waiting for empty ADP &amp; NADP⁺ to return from the Calvin Cycle${lcState.co2 === 'low' ? ' because low CO₂ slowed sugar-building down!' : ''}). Adding even brighter light cannot make the curve climb any higher!`
+              : `At <strong>${lcState.light}%</strong> sunlight, light is the <strong>limiting factor</strong>. Every extra beam of light excites more electrons in PSII and PSI, pumping more H⁺ protons and spinning ATP Synthase faster (currently <strong>${Math.round(curRate)}%</strong> max output).`
+          }
+        </p>
+        <div class="rounded-lg bg-[var(--card)] border border-[var(--border)] p-3 text-xs text-[var(--muted-foreground)]">
+          <strong class="text-[var(--foreground)]">Try toggling "Low CO₂"!</strong> Notice how the whole ceiling drops from ~92% to ~52%—showing how the Calvin Cycle and Light Reactions depend on each other!
+        </div>
+      `;
+    }
+
+    document.getElementById('lc-slider').addEventListener('input', e => {
+      lcState.light = Number(e.target.value);
+      renderLightCurve();
+    });
+    document.querySelectorAll('.co2-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lcState.co2 = btn.getAttribute('data-co2');
+        document.querySelectorAll('.co2-btn').forEach(b => {
+          const active = b.getAttribute('data-co2') === lcState.co2;
+          b.classList.toggle('bg-[var(--primary)]', active);
+          b.classList.toggle('text-[var(--primary-foreground)]', active);
+          b.classList.toggle('font-semibold', active);
+          b.classList.toggle('bg-[var(--card)]', !active);
+          b.classList.toggle('border', !active);
+          b.classList.toggle('border-[var(--border)]', !active);
+        });
+        renderLightCurve();
+      });
+    });
+
+    /* --- GRAPH 3: PROTON GRADIENT & pH OVER TIME --- */
+    function getPhAtTime(t, leaky) {
+      // 0..10s: Dark, 10..35s: Light ON, 35..50s: Dark, 50..60s: Light ON
+      let charge = 0;
+      if (t <= 10) charge = 0.02;
+      else if (t <= 35) charge = 1 - Math.exp(-(t - 10) / 5.5);
+      else if (t <= 50) charge = Math.exp(-(t - 35) / 4.8);
+      else charge = 1 - Math.exp(-(t - 50) / 5.5);
+
+      if (leaky) charge *= 0.14;
+      const lumenPh = 7.2 - charge * 2.1; // drops to ~5.1 (acidic = lots of H+)
+      const stromaPh = 7.2 + charge * 0.8; // rises to ~8.0 (fewer H+)
+      return { lumenPh, stromaPh, deltaPh: stromaPh - lumenPh, charge };
+    }
+
+    function renderPhGraph() {
+      const svg = document.getElementById('phgrad-svg');
+      const c = getThemeColors();
+      const tSel = Number(document.getElementById('ph-time-slider').value);
+      const leaky = document.getElementById('ph-leak-toggle').checked;
+
+      const padL = 62, padR = 24, padT = 36, padB = 46;
+      const plotW = 660 - padL - padR;
+      const plotH = 300 - padT - padB;
+      const xOf = t => padL + (t / 60) * plotW;
+      const yOf = ph => padT + plotH - ((ph - 4.5) / 4.0) * plotH; // pH 4.5..8.5
+
+      let stromaPts = [], lumenPts = [];
+      for (let t = 0; t <= 60; t += 1) {
+        const v = getPhAtTime(t, leaky);
+        stromaPts.push(`${xOf(t)},${yOf(v.stromaPh)}`);
+        lumenPts.push(`${xOf(t)},${yOf(v.lumenPh)}`);
+      }
+      const areaPoly = [...stromaPts, ...lumenPts.slice().reverse()].join(' ');
+      const cur = getPhAtTime(tSel, leaky);
+      const isLit = (tSel > 10 && tSel <= 35) || tSel > 50;
+
+      let html = `
+        <!-- Light ON bands -->
+        <rect x="${xOf(10)}" y="${padT}" width="${xOf(35) - xOf(10)}" height="${plotH}" fill="${c.c1}" opacity="0.10" />
+        <rect x="${xOf(50)}" y="${padT}" width="${xOf(60) - xOf(50)}" height="${plotH}" fill="${c.c1}" opacity="0.10" />
+        <text x="${xOf(5)}" y="22" fill="${c.muted}" font-size="12" text-anchor="middle">Dark</text>
+        <text x="${xOf(22.5)}" y="22" fill="${c.c1}" font-size="12" font-weight="700" text-anchor="middle">☀ Light ON</text>
+        <text x="${xOf(42.5)}" y="22" fill="${c.muted}" font-size="12" text-anchor="middle">Dark</text>
+        <text x="${xOf(55)}" y="22" fill="${c.c1}" font-size="12" font-weight="700" text-anchor="middle">☀ ON</text>
+        <!-- Grid -->
+        ${[5, 6, 7, 8].map(ph => `
+          <line x1="${padL}" y1="${yOf(ph)}" x2="${padL + plotW}" y2="${yOf(ph)}" stroke="${c.border}" stroke-dasharray="4 4" opacity="0.45" />
+          <text x="${padL - 8}" y="${yOf(ph) + 4}" fill="${c.muted}" font-size="12" text-anchor="end">pH ${ph}</text>
+        `).join('')}
+        ${[0, 15, 30, 45, 60].map(t => `
+          <text x="${xOf(t)}" y="${padT + plotH + 18}" fill="${c.muted}" font-size="12" text-anchor="middle">${t}s</text>
+        `).join('')}
+        <!-- Axes -->
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="${c.border}" stroke-width="2" />
+        <line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="${c.border}" stroke-width="2" />
+        <text x="18" y="${padT + plotH / 2}" fill="${c.muted}" font-size="12" font-weight="600" transform="rotate(-90 18 ${padT + plotH / 2})" text-anchor="middle">pH (Lower = More H⁺!)</text>
+        <text x="${padL + plotW / 2}" y="290" fill="${c.muted}" font-size="12" font-weight="600" text-anchor="middle">Time (seconds)</text>
+        <!-- Shaded Proton Battery Gap -->
+        <polygon points="${areaPoly}" fill="${c.c3}" opacity="0.22" />
+        <!-- Curves -->
+        <polyline points="${stromaPts.join(' ')}" fill="none" stroke="${c.c2}" stroke-width="3" />
+        <polyline points="${lumenPts.join(' ')}" fill="none" stroke="${c.c3}" stroke-width="3" />
+        <!-- Legend labels -->
+        <text x="${xOf(22.5)}" y="${yOf(8.16)}" fill="${c.c2}" font-size="12" font-weight="700" text-anchor="middle">Stroma pH</text>
+        <text x="${xOf(22.5)}" y="${yOf(4.74)}" fill="${c.c3}" font-size="12" font-weight="700" text-anchor="middle">Thylakoid Lumen pH (Packed w/ H⁺!)</text>
+        <!-- Scrubber vertical line -->
+        <line x1="${xOf(tSel)}" y1="${padT}" x2="${xOf(tSel)}" y2="${padT + plotH}" stroke="${c.primary}" stroke-width="2" />
+        <circle cx="${xOf(tSel)}" cy="${yOf(cur.stromaPh)}" r="6" fill="${c.c2}" stroke="${c.card}" stroke-width="2" />
+        <circle cx="${xOf(tSel)}" cy="${yOf(cur.lumenPh)}" r="6" fill="${c.c3}" stroke="${c.card}" stroke-width="2" />
+      `;
+      svg.innerHTML = html;
+
+      document.getElementById('ph-time-val').textContent = `${tSel}s (${isLit ? 'Light ON' : 'Dark'})`;
+      const atpPct = Math.round(cur.charge * 100);
+      document.getElementById('phgrad-info').innerHTML = `
+        <h3 class="text-sm font-bold">The Shaded Gap = ATP Synthase's Fuel!</h3>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">Stroma pH</div>
+            <div class="text-base font-bold font-mono text-[var(--success)]">${cur.stromaPh.toFixed(1)}</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">Lumen pH</div>
+            <div class="text-base font-bold font-mono text-[var(--primary)]">${cur.lumenPh.toFixed(1)}</div>
+          </div>
+        </div>
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs font-semibold">
+            <span>ATP Synthase Output</span>
+            <span class="font-mono">${atpPct}%</span>
+          </div>
+          <div class="h-2.5 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-200" style="width:${atpPct}%; background: var(--chart-1);"></div>
+          </div>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+          ${leaky
+            ? '<strong>Membrane Leak Active:</strong> H⁺ protons leak out immediately so the blue gap disappears (&Delta;pH &approx; ' + cur.deltaPh.toFixed(1) + '). Without that pH gap, ATP Synthase barely spins!'
+            : 'Remember chemistry: <strong>lower pH means MORE H⁺ ions!</strong> When light turns ON, PSII &amp; the ETC pump H⁺ into the lumen (pH drops to ~5.1), opening a huge gap (&Delta;pH = <strong>' + cur.deltaPh.toFixed(1) + '</strong>) that spins ATP Synthase at <strong>' + atpPct + '%</strong> speed!'
+          }
+        </p>
+      `;
+    }
+    document.getElementById('ph-time-slider').addEventListener('input', renderPhGraph);
+    document.getElementById('ph-leak-toggle').addEventListener('change', renderPhGraph);
+
+    /* --- GRAPH 4: CHLOROPHYLL ABSORPTION SPECTRUM --- */
+    function chlA(wl) {
+      const b = 88 * Math.exp(-Math.pow((wl - 430) / 24, 2));
+      const r = 74 * Math.exp(-Math.pow((wl - 665) / 20, 2));
+      const r2 = 28 * Math.exp(-Math.pow((wl - 682) / 14, 2));
+      return Math.min(96, b + r + r2 + 4);
+    }
+    function chlB(wl) {
+      const b = 94 * Math.exp(-Math.pow((wl - 455) / 24, 2));
+      const r = 56 * Math.exp(-Math.pow((wl - 644) / 22, 2));
+      return Math.min(96, b + r + 3);
+    }
+    function wlToColor(wl) {
+      if (wl < 440) return '#7c3aed';
+      if (wl < 490) return '#2563eb';
+      if (wl < 520) return '#06b6d4';
+      if (wl < 565) return '#22c55e';
+      if (wl < 595) return '#eab308';
+      if (wl < 630) return '#f97316';
+      return '#ef4444';
+    }
+    function wlName(wl) {
+      if (wl < 445) return 'Violet-Blue';
+      if (wl < 490) return 'Blue';
+      if (wl < 565) return 'Green (Reflected!)';
+      if (wl < 600) return 'Yellow';
+      if (wl < 635) return 'Orange';
+      if (wl >= 675 && wl <= 685) return 'Red — PSII P680 Peak!';
+      if (wl >= 695) return 'Far-Red — PSI P700 Peak!';
+      return 'Red';
+    }
+
+    function renderSpectrum() {
+      const svg = document.getElementById('spectrum-svg');
+      const c = getThemeColors();
+      const wlSel = Number(document.getElementById('spec-slider').value);
+
+      const padL = 62, padR = 24, padT = 36, padB = 56;
+      const plotW = 660 - padL - padR;
+      const plotH = 300 - padT - padB;
+      const xOf = w => padL + ((w - 400) / 300) * plotW;
+      const yOf = a => padT + plotH - (a / 100) * plotH;
+
+      let pathA = '', pathB = '';
+      for (let w = 400; w <= 700; w += 3) {
+        pathA += (w === 400 ? 'M ' : ' L ') + `${xOf(w)} ${yOf(chlA(w))}`;
+        pathB += (w === 400 ? 'M ' : ' L ') + `${xOf(w)} ${yOf(chlB(w))}`;
+      }
+
+      const absA = Math.round(chlA(wlSel));
+      const absB = Math.round(chlB(wlSel));
+      const col = wlToColor(wlSel);
+
+      let html = `
+        <defs>
+          <linearGradient id="rainbowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#7c3aed" />
+            <stop offset="18%" stop-color="#2563eb" />
+            <stop offset="35%" stop-color="#06b6d4" />
+            <stop offset="50%" stop-color="#22c55e" />
+            <stop offset="65%" stop-color="#eab308" />
+            <stop offset="80%" stop-color="#f97316" />
+            <stop offset="100%" stop-color="#dc2626" />
+          </linearGradient>
+        </defs>
+        <!-- Top Legend (zero overlap with curves) -->
+        <text x="190" y="20" fill="${c.c2}" font-size="12" font-weight="700">&#9473; Chlorophyll a (PSII &amp; PSI)</text>
+        <text x="415" y="20" fill="${c.c6}" font-size="12" font-weight="600">&#9476; Chlorophyll b (Helper)</text>
+        <!-- Green reflection valley highlight -->
+        <rect x="${xOf(505)}" y="${padT}" width="${xOf(575) - xOf(505)}" height="${plotH}" fill="#22c55e" opacity="0.10" />
+        <text x="${xOf(540)}" y="${padT + 26}" fill="#16a34a" font-size="12" font-weight="700" text-anchor="middle">Green Reflected</text>
+        <text x="${xOf(540)}" y="${padT + 42}" fill="#16a34a" font-size="12" text-anchor="middle">(Why leaves look green!)</text>
+        <!-- Grid -->
+        ${[0, 25, 50, 75, 100].map(v => `
+          <line x1="${padL}" y1="${yOf(v)}" x2="${padL + plotW}" y2="${yOf(v)}" stroke="${c.border}" stroke-dasharray="4 4" opacity="0.45" />
+          <text x="${padL - 8}" y="${yOf(v) + 4}" fill="${c.muted}" font-size="12" text-anchor="end">${v}%</text>
+        `).join('')}
+        <!-- Visible light rainbow bar -->
+        <rect x="${padL}" y="${padT + plotH + 4}" width="${plotW}" height="10" rx="4" fill="url(#rainbowGrad)" />
+        ${[400, 450, 500, 550, 600, 650, 700].map(w => `
+          <text x="${xOf(w)}" y="${padT + plotH + 30}" fill="${c.muted}" font-size="12" text-anchor="middle">${w}nm</text>
+        `).join('')}
+        <!-- Axes -->
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="${c.border}" stroke-width="2" />
+        <line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="${c.border}" stroke-width="2" />
+        <text x="18" y="${padT + plotH / 2}" fill="${c.muted}" font-size="12" font-weight="600" transform="rotate(-90 18 ${padT + plotH / 2})" text-anchor="middle">Light Absorbed (%)</text>
+        <text x="${padL + plotW / 2}" y="294" fill="${c.muted}" font-size="12" font-weight="600" text-anchor="middle">Light Wavelength (nm)</text>
+        <!-- Curves -->
+        <path d="${pathB}" fill="none" stroke="${c.c6}" stroke-width="2.5" stroke-dasharray="6 4" />
+        <path d="${pathA}" fill="none" stroke="${c.c2}" stroke-width="3.5" />
+        <!-- Selected wavelength marker -->
+        <line x1="${xOf(wlSel)}" y1="${padT}" x2="${xOf(wlSel)}" y2="${padT + plotH}" stroke="${col}" stroke-width="2.5" />
+        <circle cx="${xOf(wlSel)}" cy="${yOf(chlA(wlSel))}" r="6.5" fill="${col}" stroke="${c.card}" stroke-width="2" />
+      `;
+      svg.innerHTML = html;
+
+      document.getElementById('spec-val').innerHTML = `<span style="color:${col}">${wlSel} nm (${wlName(wlSel)})</span>`;
+      const isGreen = wlSel >= 505 && wlSel <= 575;
+      document.getElementById('spec-info').innerHTML = `
+        <div class="flex items-center gap-2">
+          <span class="w-4 h-4 rounded-full shrink-0 border border-[var(--border)]" style="background:${col}"></span>
+          <h3 class="text-sm font-bold">${wlSel} nm &mdash; ${wlName(wlSel)}</h3>
+        </div>
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">Chlorophyll a</div>
+            <div class="text-base font-bold font-mono">${absA}% absorbed</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+            <div class="text-[var(--muted-foreground)]">Chlorophyll b</div>
+            <div class="text-base font-bold font-mono">${absB}% absorbed</div>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+          ${isGreen
+            ? '<strong>Almost zero absorption!</strong> Chlorophyll barely uses green light — it bounces right off the leaf into your eyes, which is why plants look green! (A plant grown under pure green light would starve!)'
+            : wlSel >= 675
+              ? '<strong>Direct hit on PSII &amp; PSI!</strong> Notice why PSII is nicknamed <strong>P680</strong> and PSI is nicknamed <strong>P700</strong>: those numbers are the exact red light wavelengths (680 nm and 700 nm) their reaction centers absorb best!'
+              : '<strong>High-energy fuel!</strong> Blue and red light photons are absorbed strongly by chlorophyll pigments, firing up PSII and PSI to launch electrons down the chain!'
+          }
+        </p>
+      `;
+    }
+    document.getElementById('spec-slider').addEventListener('input', renderSpectrum);
+    document.querySelectorAll('.wl-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('spec-slider').value = btn.getAttribute('data-wl');
+        renderSpectrum();
+      });
+    });
+
+    function renderAllGraphs() {
+      renderZScheme();
+      renderLightCurve();
+      renderPhGraph();
+      renderSpectrum();
+    }
+    renderAllGraphs();
+
+    /* =====================================================================
+       SECTION 5: FLASH GLOSSARY & INTERACTIVE 5-QUESTION QUIZ
+       ===================================================================== */
+    const glossary = [
+      { term: 'Chlorophyll', def: 'The green pigment molecule inside PSII and PSI that absorbs red & blue sunlight (and reflects green) to excite electrons.' },
+      { term: 'Thylakoid', def: 'A flat, pancake-shaped membrane sac inside a chloroplast. PSII, PSI, and ATP Synthase are built right into its walls.' },
+      { term: 'Stroma', def: 'The watery open space surrounding the thylakoids inside a chloroplast. ATP and NADPH are released here for the Calvin Cycle.' },
+      { term: 'Lumen', def: 'The tight hollow space INSIDE a thylakoid disc. H⁺ protons get packed in here like water behind a dam!' },
+      { term: 'Photolysis', def: 'Light-powered water splitting at Photosystem II: H₂O breaks into O₂ (oxygen gas), H⁺ (protons), and replacement electrons (e⁻).' },
+      { term: 'Proton (H⁺)', def: 'A positively charged hydrogen ion. Pumping H⁺ into the lumen builds an electrochemical gradient (acidic inside, less acidic outside).' },
+      { term: 'Chemiosmosis', def: 'The rush of H⁺ ions diffusing down their concentration gradient through ATP Synthase to power ATP production — just like water spinning a turbine!' },
+      { term: 'ATP', def: 'Adenosine Triphosphate — the cell’s rechargeable energy battery! Built by snapping a phosphate (Pᵢ) onto ADP.' },
+      { term: 'NADPH', def: 'An electron-carrier "delivery truck" loaded by Photosystem I. It carries high-energy electrons to the Calvin Cycle to build glucose.' }
+    ];
+
+    const pillsWrap = document.getElementById('glossary-pills');
+    const glossBox = document.getElementById('glossary-box');
+
+    function selectGloss(idx) {
+      document.querySelectorAll('.gloss-pill').forEach((btn, i) => {
+        const active = i === idx;
+        btn.classList.toggle('bg-[var(--primary)]', active);
+        btn.classList.toggle('text-[var(--primary-foreground)]', active);
+        btn.classList.toggle('border-[var(--primary)]', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('bg-[var(--content)]', !active);
+        btn.classList.toggle('border-[var(--border)]', !active);
+      });
+      const g = glossary[idx];
+      glossBox.innerHTML = `
+        <div class="text-sm font-bold text-[var(--primary)]">${g.term}</div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${g.def}</p>
+      `;
+    }
+
+    glossary.forEach((g, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gloss-pill px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--content)] cursor-pointer';
+      btn.textContent = g.term;
+      btn.addEventListener('click', () => selectGloss(idx));
+      pillsWrap.appendChild(btn);
+    });
+    selectGloss(0);
+
+    // 5-Question Quiz
+    const quizQuestions = [
+      {
+        q: '1. Which protein complex acts FIRST in the light-dependent reactions, and why is it numbered that way?',
+        options: [
+          'Photosystem I goes first because I comes before II.',
+          'Photosystem II goes first; it is called "II" only because scientists discovered it after Photosystem I.',
+          'ATP Synthase goes first to give sunlight energy to the photosystems.',
+          'They work in random order depending on the time of day.'
+        ],
+        correct: 1,
+        explain: 'Spot on! Photosystem II kicks off the entire relay race — it just got the name "II" because Photosystem I happened to be discovered earlier in history.'
+      },
+      {
+        q: '2. Where does the oxygen gas (O₂) that plants release into the air actually come from?',
+        options: [
+          'Photosystem II splitting water molecules (H₂O) to replace lost electrons',
+          'ATP Synthase breaking apart carbon dioxide (CO₂)',
+          'Photosystem I breaking apart NADPH',
+          'Chlorophyll melting in bright sunlight'
+        ],
+        correct: 0,
+        explain: 'Yes! When sunlight knocks electrons out of Photosystem II, PSII splits H₂O to grab replacement electrons — releasing O₂ as a life-saving byproduct!'
+      },
+      {
+        q: '3. What DIRECTLY provides the force that spins ATP Synthase to make ATP?',
+        options: [
+          'Sunlight hitting ATP Synthase directly',
+          'Oxygen bubbles pushing it from below',
+          'Crowded H⁺ protons rushing down their concentration gradient through its channel',
+          'Glucose molecules bumping into its rotor'
+        ],
+        correct: 2,
+        explain: 'Nailed it! ATP Synthase does NOT absorb light. It works like a hydroelectric dam turbine powered by H⁺ protons flowing from the crowded lumen back out to the stroma (chemiosmosis)!'
+      },
+      {
+        q: '4. Suppose a scientist pokes tiny holes in the thylakoid membrane so H⁺ protons leak out freely. What happens to ATP production?',
+        options: [
+          'ATP production increases because H⁺ moves faster.',
+          'ATP production drops sharply because the proton gradient collapses and cannot spin ATP Synthase.',
+          'Nothing changes as long as sunlight is bright.',
+          'Photosystem II stops absorbing sunlight.'
+        ],
+        correct: 1,
+        explain: 'Exactly right! Just like poking a giant hole in a hydroelectric dam empties the reservoir without turning the turbine, a leaky membrane destroys the H⁺ gradient so ATP Synthase stops making ATP!'
+      },
+      {
+        q: '5. What are the two charged energy-carrying molecules made by the light-dependent reactions that go on to power the Calvin Cycle?',
+        options: [
+          'H₂O and CO₂',
+          'Glucose and O₂',
+          'ATP (from ATP Synthase) and NADPH (from Photosystem I)',
+          'Chlorophyll a and Chlorophyll b'
+        ],
+        correct: 2,
+        explain: 'Awesome job! ATP Synthase builds ATP (energy currency) and Photosystem I helps build NADPH (high-energy electron carrier). Together they head into the stroma to power the Calvin Cycle!'
+      }
+    ];
+
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      document.getElementById('quiz-score-badge').textContent = `Score: ${quizScore} / ${quizQuestions.length}`;
+      document.getElementById('quiz-progress').style.width = `${((Math.min(quizIdx, quizQuestions.length - 1) + (quizAnswered ? 1 : 0)) / quizQuestions.length) * 100}%`;
+
+      if (quizIdx >= quizQuestions.length) {
+        const msg = quizScore === 5
+          ? 'Perfect 5/5! You officially understand the Leaf Solar Power Plant like a pro!'
+          : quizScore >= 3
+            ? 'Great work! You’ve got the core connections down — review any missed spots in the simulator above!'
+            : 'Nice try! Scroll back up to try the "Break the Chain" experiments in the simulator and give it another shot!';
+        container.innerHTML = `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] p-5 text-center space-y-3">
+            <div class="text-2xl font-bold text-[var(--primary)]">${quizScore} / ${quizQuestions.length} Correct</div>
+            <p class="text-sm text-[var(--muted-foreground)] max-w-md mx-auto">${msg}</p>
+            <button id="quiz-retry-inline" type="button" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">Take Quiz Again</button>
+          </div>
+        `;
+        document.getElementById('quiz-retry-inline').addEventListener('click', restartQuiz);
+        return;
+      }
+
+      const item = quizQuestions[quizIdx];
+      container.innerHTML = `
+        <div class="text-sm font-semibold leading-snug">${item.q}</div>
+        <div class="space-y-2" id="quiz-options">
+          ${item.options.map((opt, idx) => `
+            <button type="button" data-opt="${idx}" class="quiz-opt w-full text-left px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] text-xs sm:text-sm transition cursor-pointer flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full border border-[var(--border)] bg-[var(--card)] flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">${String.fromCharCode(65 + idx)}</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div id="quiz-feedback" class="hidden rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed"></div>
+        <div class="flex justify-end">
+          <button id="quiz-next-btn" type="button" class="hidden px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
+            ${quizIdx === quizQuestions.length - 1 ? 'See Results &rarr;' : 'Next Question &rarr;'}
+          </button>
+        </div>
+      `;
+
+      document.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+          const chosen = Number(btn.getAttribute('data-opt'));
+          const isRight = chosen === item.correct;
+          if (isRight) quizScore++;
+
+          document.querySelectorAll('.quiz-opt').forEach((b, i) => {
+            b.disabled = true;
+            b.classList.remove('hover:border-[var(--primary)]', 'cursor-pointer');
+            if (i === item.correct) {
+              b.classList.add('border-[var(--success)]', 'bg-[var(--success)]/15');
+            } else if (i === chosen && !isRight) {
+              b.classList.add('border-[var(--error)]', 'bg-[var(--error)]/15');
+            }
+          });
+
+          const fb = document.getElementById('quiz-feedback');
+          fb.classList.remove('hidden');
+          fb.className = `rounded-xl p-3.5 text-xs sm:text-sm leading-relaxed border ${isRight ? 'border-[var(--success)]/50 bg-[var(--success)]/10' : 'border-[var(--warning)]/50 bg-[var(--warning)]/10'}`;
+          fb.innerHTML = `<strong>${isRight ? 'Correct!' : 'Not quite — here’s why:'}</strong> ${item.explain}`;
+          document.getElementById('quiz-score-badge').textContent = `Score: ${quizScore} / ${quizQuestions.length}`;
+          document.getElementById('quiz-progress').style.width = `${((quizIdx + 1) / quizQuestions.length) * 100}%`;
+          document.getElementById('quiz-next-btn').classList.remove('hidden');
+        });
+      });
+
+      document.getElementById('quiz-next-btn').addEventListener('click', () => {
+        quizIdx++;
+        quizAnswered = false;
+        renderQuiz();
+      });
+    }
+
+    function restartQuiz() {
+      quizIdx = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      renderQuiz();
+    }
+    document.getElementById('quiz-restart-btn').addEventListener('click', restartQuiz);
+    renderQuiz();
+
+    /* =====================================================================
+       LIVE THEME CHANGE & RESIZE LISTENERS
+       ===================================================================== */
+    window.addEventListener('themechange', () => {
+      drawSimCanvas();
+      renderAllGraphs();
+    });
+    window.addEventListener('resize', () => {
+      resizeSimCanvas();
+      drawSimCanvas();
+    });
+
+    /* =====================================================================
+       PUBLIC WEB THEME TOGGLE (Light / Dark)
+       ===================================================================== */
+    (function setupThemeToggle() {
+      const btn = document.getElementById('theme-toggle-btn');
+      if (!btn) return;
+      function syncLabel() {
+        const isDark = document.documentElement.classList.contains('dark');
+        btn.textContent = isDark ? '☀ Light' : '☾ Dark';
+      }
+      syncLabel();
+      btn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', !isDark);
+        document.documentElement.classList.toggle('light', isDark);
+        localStorage.setItem('bio-theme', isDark ? 'light' : 'dark');
+        syncLabel();
+        window.dispatchEvent(new Event('themechange'));
+      });
+    })();
+  </script>
+</body>
+</html>
